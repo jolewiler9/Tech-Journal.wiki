@@ -1,0 +1,2 @@
+
+# Jared's Tech Journal
