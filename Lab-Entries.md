@@ -24,6 +24,7 @@ No problems were had
 This lab looks at Windows Sysinternal tools dealing with files, processors, and disks
 * To run TCP-View you double click the application in files and run the application
 * To run whois you must extract the tool, change the focus of cmd prompt, and then launch it in cmd prompt
+
 Running whois was a problematic at first but after changing the "focus" it allowed cmd prompt to run it
 
 
