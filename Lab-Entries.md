@@ -6,12 +6,14 @@ In this lab I was given a budget and needed to try my best to build a machine th
 <br>
 <br>
 A problem I ran into was keeping myself below the budget, but even after I allowed myself to go over, I know later I can always cheap and effective parts if I look hard enough.
+
 ## Lab 6: System Administration
 In this lab I had to perform multiple actions available to a system admin. 
 * Admin tools are in places like control panel and settings
 <br>
 <br>
 Very few problems were hit during this project
+
 ## Lab 7: Accessibility Options
 This lab covers many options available on computers to those who are impaired.
 * Scale can be changed in display settings
@@ -19,6 +21,7 @@ This lab covers many options available on computers to those who are impaired.
 <br>
 <br>
 No problems
+
 ## Lab 8a: Exploring Network Tools
 This lab explores network tools and how to use them to follow a network
 * Command line can be used to view a network
@@ -28,6 +31,7 @@ This lab explores network tools and how to use them to follow a network
 <br>
 <br>
 No problems were had
+
 ## Lab 8b: TCP-View and whois
 This lab looks at Windows Sysinternal tools dealing with files, processors, and disks
 * To run TCP-View you double click the application in files and run the application
