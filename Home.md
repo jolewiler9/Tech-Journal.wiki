@@ -2,7 +2,7 @@
 ## Course Journal
 * [[SYS-140-51]]
 * [[Lab Entries]]
-* [[NET 150-02]]
+* [[NET-150-02]]
 
 ***
 
