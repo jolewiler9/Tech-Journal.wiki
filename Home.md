@@ -6,3 +6,4 @@ This journal is for the use of documenting key points and topics throughout my c
 * [[SYS-255-03]]
 * [[SYS-265-01]]
 * [[SYS-320-01]]
+* [[NET-330-02]]
