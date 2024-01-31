@@ -1,4 +1,3 @@
-# SYS-140 Lab Entries
 ## Lab 5: PC Purchase
 In this lab I was given a budget and needed to try my best to build a machine that I could use to do my everyday tasks efficiently without going over.
 * PC Part Picker is helpful for part shopping
