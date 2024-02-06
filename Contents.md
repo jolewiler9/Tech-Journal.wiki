@@ -1,6 +1,6 @@
 # Jared's Tech Journal
-This journal is for the use of documenting key points and topics throughout my classes at Champlain, as well as what I run into personally through my hands on experiences with these technologies. 
-## Course Journal
+This journal is for the use of documenting key points and topics throughout my classes at Champlain, as well as what I run into personally through my hands on experiences with these technologies. Each journal is separated by course and as you go down, the further into my hands on experiences you get.
+## Course Journals
 * [[SYS-140-51]]
 * [[NET-150-02]]
 * [[SYS-255-03]]
