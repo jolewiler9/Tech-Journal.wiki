@@ -6,4 +6,5 @@ This journal is for the use of documenting key points and topics throughout my c
 * [[SYS-255-03]]
 * [[SYS-265-01]]
 * [[NET-330-02]]
-* [[SEC-350-01]]
+* [SEC-350-02](https://github.com/jolewiler9/Tech-Journal/wiki/SEC‐350‐01)
+
