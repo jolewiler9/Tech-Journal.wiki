@@ -1,5 +1,5 @@
 # Jared's Tech Journal
-This journal is for the use of documenting key points and topics throughout my classes at Champlain, as well as what I run into personally through my hands on experiences with these technologies. Each journal is separated by course and as you go down, the further into my hands on experiences you get.
+This journal is for the use of documenting key points and topics throughout my classes at Champlain, as well as what I run into personally through my hands on experiences with these technologies. Each journal is separated by course and as you go down, the further into my hands on experiences you get. It may seem a little disorganized in terms the way entries are laid out, but I wanted that aspect to stay, as I feel it significantly shows my growth and changes within what I specifically hone in on. This journal is filled with a wide range of topics from setting firewall group policies to configuring a logging server. 
 ## Course Journals
 * [SYS-140-51](https://github.com/jolewiler9/Tech-Journal/wiki/SYS‐140‐51)
 * [NET-150-02](https://github.com/jolewiler9/Tech-Journal/wiki/NET‐150‐02)
