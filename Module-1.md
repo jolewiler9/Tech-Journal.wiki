@@ -20,3 +20,11 @@ We will create a virtual switch and portgroup for our own Enterprise Network
 **Part 4:** Configuring your Firewall and Management System
 
 Virtual resources also need to communicate externally, we will do this by creating a firewall with one leg on Freeman/CYBER and the other on your virtual LAN.
+
+## Part 1
+
+## Part 2
+
+## Part 3
+
+## Part 4
