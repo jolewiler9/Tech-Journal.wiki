@@ -22,6 +22,13 @@ We will create a virtual switch and portgroup for our own Enterprise Network
 Virtual resources also need to communicate externally, we will do this by creating a firewall with one leg on Freeman/CYBER and the other on your virtual LAN.
 
 ## Part 1
+**Installing ESXi**
+1. Download Rufus to local system
+2. Select blank USB drive through Rufus
+3. Select ESXi ISO, leave all options default, and format
+4. Click "Yes" on any popups
+
+![Screenshot 2024-08-28 121144](https://github.com/user-attachments/assets/f8401820-6a8f-4f76-b1c4-c9ca30629f56)
 
 ## Part 2
 
