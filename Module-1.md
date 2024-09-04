@@ -74,6 +74,29 @@ Virtual resources also need to communicate externally, we will do this by creati
 ## Part 2
 **Configuring Datastores**
 
+1. Access VSphere via web (https://192.168.3.x)
+
+2. Navigate to the storage tab on the left panel
+
+3. Select "New Datastore" on the top left
+
+![Screenshot 2024-09-04 092807](https://github.com/user-attachments/assets/8f517e9e-4105-4b1c-9688-0216a3149fa7)
+
+4. Keep everything default except name (e.g. datastore2-super14)
+   
+   * Be sure to rename datastore 1 as well
+
+![Screenshot 2024-09-04 092822](https://github.com/user-attachments/assets/4a9b7b5e-f1ad-4ac0-95f1-759c2989112e)
+
+5. On the top menu select "Datastore Browser"
+
+6. Select datastore2 and select "Create directory"
+
+7. Name the directory ISOs and import a pfsense and xubuntu ISO file from file share
+
+![Screenshot 2024-09-04 092843](https://github.com/user-attachments/assets/662f25ea-ae4e-4e55-af17-e304871653f7)
+
 ## Part 3
+**Creating Internal Virtual Network**
 
 ## Part 4
