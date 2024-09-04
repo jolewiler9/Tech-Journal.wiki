@@ -24,7 +24,9 @@ Virtual resources also need to communicate externally, we will do this by creati
 ## Part 1
 **Installing ESXi**
 1. Download Rufus to local system
+
 ![Screenshot 2024-08-28 121144](https://github.com/user-attachments/assets/f8401820-6a8f-4f76-b1c4-c9ca30629f56)
+
 2. Select blank USB drive through Rufus
 3. Select ESXi ISO, leave all options default, and format
 4. Click "Yes" on any popups
