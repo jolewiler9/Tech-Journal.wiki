@@ -8,4 +8,5 @@ This journal is for the use of documenting key points and topics throughout my c
 * [NET-330-02](https://github.com/jolewiler9/Tech-Journal/wiki/NET‐330‐02)
 * [SEC-350-02](https://github.com/jolewiler9/Tech-Journal/wiki/SEC‐350‐01)
 * [SEC-335-215](https://github.com/jolewiler9/Tech-Journal/wiki/SEC‐335-215)
+* [[SEC-350-01]]
 
