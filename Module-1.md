@@ -99,4 +99,52 @@ Virtual resources also need to communicate externally, we will do this by creati
 ## Part 3
 **Creating Internal Virtual Network**
 
+1. Navigate to the Networking tab on the left panel
+
+2. Select "Virtual switches" at the top
+
+3. Select to "Add standard virtual switch"
+
+4. Keep default settings and name it 350-internal
+
+Now the switch needs an assigned port group
+
+1. Under the Networking tab go back to "Port groups" at the top
+
+2. Select "Add port group"
+
+3. Name it the same as the switch (350-internal), and select the switch as 350-internal
+
+![Screenshot 2024-09-04 115352](https://github.com/user-attachments/assets/fb403c16-ab9c-41eb-9b62-0e8694ee3cbb)
+
+4. Ensure the 350-internal port group is tied to the 350-internal vSwitch
+
+![Screenshot 2024-09-04 101050](https://github.com/user-attachments/assets/f6982b95-5cab-4fb4-911f-c3e279e651f1)
+
 ## Part 4
+
+**Configuring Firewall and MGMT systems**
+
+Lets start first with the firewall
+
+1. Navigate to Virtual Machines on the left panel
+
+2. Select to "Create/Register VM" 
+
+3. Select Name and Guest OS
+
+   * Name: fw-350
+   * Compatibility: ESXi 6.5
+   * Guest OS Family: Other
+   * Guest OS Version: FreeBSD (64 Bit)
+
+4. Select datastore2 for storage
+
+5. Customize hardware
+
+   * 2GB Memory
+   * 12GB Hard Disk
+   * 2 Network cards, 1 on VM Network and 2 on 350-internal
+   * CD Drive pointing at pfSense ISO file
+
+6. Confirm and boot
