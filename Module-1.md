@@ -4,10 +4,10 @@
 
 The rough steps you will take, document, and test include:
 
-Access the server console iKVM
-Boot to an ESXi8 Installer USB Stick
-Install ESXi 8
-Configure the Management Network
+- Access the server console iKVM
+- Boot to an ESXi8 Installer USB Stick
+- Install ESXi 8
+- Configure the Management Network
 **Part 2:** Configuration of Data Stores
 
 Once ESXi is installed you will configure your extra disk as a repository for your Virtual Machines and ISOs
