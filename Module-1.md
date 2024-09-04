@@ -47,7 +47,12 @@ Virtual resources also need to communicate externally, we will do this by creati
 ![Screenshot 2024-08-28 115208](https://github.com/user-attachments/assets/f89ad441-af5d-4092-86fb-aa1c7bf1edbf)
 
 **Initial Configuration for SuperMicro**
-1. 
+
+1. Select "Configure Management Network"
+
+2. Configure IPv4 and DNS according to assigned addressing 
+    * 
+ 
 ## Part 2
 
 ## Part 3
