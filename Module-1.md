@@ -52,10 +52,14 @@ Virtual resources also need to communicate externally, we will do this by creati
 
 2. Configure IPv4 and DNS according to assigned addressing 
 
-    * IP Address: 192.168.3.214 (assigned; therefore this is different)
+    * IP Address: 192.168.3.214/24 (assigned; therefore this is different)
     * Default Gateway: 192.168.3.250
     * DNS Address: 192.168.4.4-5
     * Hostname: Super14 (Also assigned, number will be different)
+
+![Screenshot 2024-09-04 112610](https://github.com/user-attachments/assets/914b1613-14e6-4355-9da2-6b9378698d68)
+
+![Screenshot 2024-09-04 112620](https://github.com/user-attachments/assets/4ee739af-12b6-4915-ad78-c36f83c17552)
 
 3. Physically ensure networking cables are connected to the Micro
 
