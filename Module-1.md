@@ -56,10 +56,17 @@ Virtual resources also need to communicate externally, we will do this by creati
     * Default Gateway: 192.168.3.250
     * DNS Address: 192.168.4.4-5
     * Hostname: Super14 (Also assigned, number will be different)
+
+3. Physically ensure networking cables are connected to the Micro
+
+4. Go to Network Adapters
+
+5. Select the connected port with space
+
+6. Ensure you can navigate to your IP on a browser for continued setup
  
 ## Part 2
-
-
+**Configuring Datastores**
 
 ## Part 3
 
