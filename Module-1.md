@@ -51,9 +51,15 @@ Virtual resources also need to communicate externally, we will do this by creati
 1. Select "Configure Management Network"
 
 2. Configure IPv4 and DNS according to assigned addressing 
-    * 
+
+    * IP Address: 192.168.3.214 (assigned; therefore this is different)
+    * Default Gateway: 192.168.3.250
+    * DNS Address: 192.168.4.4-5
+    * Hostname: Super14 (Also assigned, number will be different)
  
 ## Part 2
+
+
 
 ## Part 3
 
