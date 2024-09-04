@@ -67,6 +67,8 @@ Virtual resources also need to communicate externally, we will do this by creati
 
 5. Select the connected port with space
 
+![Screenshot 2024-09-04 113452](https://github.com/user-attachments/assets/63b7ad7f-ef2b-4450-81ac-64cf750cd304)
+
 6. Ensure you can navigate to your IP on a browser for continued setup
  
 ## Part 2
