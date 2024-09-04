@@ -23,21 +23,31 @@ Virtual resources also need to communicate externally, we will do this by creati
 
 ## Part 1
 **Installing ESXi on SuperMicro**
+
 1. Download Rufus to local system
 
 ![Screenshot 2024-08-28 121144](https://github.com/user-attachments/assets/f8401820-6a8f-4f76-b1c4-c9ca30629f56)
 
 2. Select blank USB drive through Rufus
+
 3. Select ESXi ISO, leave all options default, and format
+
 4. Click "Yes" on any popups
+
 5. Plug USB into SuperMicro 14 (number varies according to assigned micro)
+
 6. Reboot and enter boot menu (F11)
+
 7. Select the USB in boot menu
+
 8. Set root password
+
 9. Wait for install
 
 ![Screenshot 2024-08-28 115208](https://github.com/user-attachments/assets/f89ad441-af5d-4092-86fb-aa1c7bf1edbf)
 
+**Initial Configuration for SuperMicro**
+1. 
 ## Part 2
 
 ## Part 3
