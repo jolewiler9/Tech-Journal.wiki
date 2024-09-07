@@ -184,3 +184,18 @@ Now the switch needs an assigned port group
    * IP Address: 10.0.17.100/24
    * IP Gateway: 10.0.17.2
    * DNS: 1.1.1.1
+
+**Finishing up PF**
+  > The rest of the setup is done over browser gui
+
+1. On Xubuntu system, navigate to 10.0.17.2 through a browser
+
+2. Go through the wizard and change the following:
+   
+   * Hostname: pfX, X being server number
+   * Domain: *yourname*.local
+   * DNS Server: 1.1.1.1
+   * Uncheck block RFC1918
+   * Create an admin password 
+
+3. Ensure connectivity by pinging google from your Xubuntu box
