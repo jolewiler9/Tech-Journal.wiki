@@ -125,7 +125,7 @@ Now the switch needs an assigned port group
 
 **Configuring Firewall and MGMT systems**
 
-Lets start first with the firewall
+Lets start first with the firewall system
 
 1. Navigate to Virtual Machines on the left panel
 
@@ -144,7 +144,12 @@ Lets start first with the firewall
 
    * 2GB Memory
    * 12GB Hard Disk
-   * 2 Network cards, 1 on VM Network and 2 on 350-internal
+   * 2 Network cards, #1 on VM Network and #2 on 350-internal
    * CD Drive pointing at pfSense ISO file
 
 6. Confirm and boot
+
+7. Wait for install
+
+**Firewall Configuration**
+
