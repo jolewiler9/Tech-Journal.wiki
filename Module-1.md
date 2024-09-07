@@ -151,5 +151,16 @@ Lets start first with the firewall system
 
 7. Wait for install
 
-**Firewall Configuration**
+8. Set WAN interface IPs
 
+   * WAN/em0
+   * IP Address: 192.168.3.24/24 (This is mine, get your own)
+   * IP Gateway: 192.168.3.250
+
+9. Set LAN Interface IPs
+
+   * IP Address: 10.0.17.2/24
+
+**MGMT System Setup**
+
+This is necessary to finish the firewall
