@@ -164,3 +164,15 @@ Lets start first with the firewall system
 **MGMT System Setup**
 
 This is necessary to finish the firewall
+
+1. Repeat VM creation (Xubuntu wasn't found so just make it Linux)
+
+2. Set hardware
+
+   * 5GB Memory
+   * 2 CPU
+   * 30GB Storage
+   * Point CD at Xubuntu ISO
+
+3. Start install
+> Create a generic user for recovery sake
