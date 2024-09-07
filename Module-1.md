@@ -84,7 +84,7 @@ Virtual resources also need to communicate externally, we will do this by creati
 
 4. Keep everything default except name (e.g. datastore2-super14)
    
-   * Be sure to rename datastore 1 as well
+   > Be sure to rename datastore 1 as well
 
 ![Screenshot 2024-09-04 092822](https://github.com/user-attachments/assets/4a9b7b5e-f1ad-4ac0-95f1-759c2989112e)
 
@@ -125,7 +125,7 @@ Now the switch needs an assigned port group
 
 **Configuring Firewall and MGMT systems**
 
-Lets start first with the firewall system
+  > Lets start first with the firewall system
 
 1. Navigate to Virtual Machines on the left panel
 
@@ -163,7 +163,7 @@ Lets start first with the firewall system
 
 **MGMT System Setup**
 
-This is necessary to finish the firewall
+  > This is necessary to finish the firewall
 
 1. Repeat VM creation (Xubuntu wasn't found so just make it Linux)
 
@@ -175,4 +175,12 @@ This is necessary to finish the firewall
    * Point CD at Xubuntu ISO
 
 3. Start install
-> Create a generic user for recovery sake
+   > Create a generic user for recovery sake
+
+4. Once install is finished reboot and remove CD
+
+5. Put on 350-internal and address
+
+   * IP Address: 10.0.17.100/24
+   * IP Gateway: 10.0.17.2
+   * DNS: 1.1.1.1
