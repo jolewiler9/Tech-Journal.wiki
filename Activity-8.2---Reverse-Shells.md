@@ -24,5 +24,6 @@ The script was the following code:
 ### PHP Reverse Shell on Kali
 For our Linux systems, we used a simple PHP script to set up another reverse shell. This lightweight approach required minimal configuration, and it provided quick access back to our Kali box.
 
+<img width="942" alt="Capture" src="https://github.com/user-attachments/assets/24a481fb-5a14-4831-b5f0-b1ed61a89357">
 
 ## Troubleshooting
