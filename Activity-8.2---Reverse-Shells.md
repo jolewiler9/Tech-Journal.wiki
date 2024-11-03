@@ -27,3 +27,4 @@ For our Linux systems, we used a simple PHP script to set up another reverse she
 <img width="942" alt="Capture" src="https://github.com/user-attachments/assets/24a481fb-5a14-4831-b5f0-b1ed61a89357">
 
 ## Troubleshooting
+**Windows Defender:** Disabling Defender required administrative privileges and the correct PowerShell commands, which was a critical step to allow the reverse shell script to run uninterrupted.
