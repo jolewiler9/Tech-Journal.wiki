@@ -1,4 +1,5 @@
 ## Roadmap
+In this lab, I worked to install Xubuntu on a SuperMicro host, configure Chrome Remote Desktop (CRD), and set up and access an OpenStack cloud environment using MicroStack. This required us to complete several tasks, from preparing a bootable USB installer to configuring OpenStack and launching an instance. Screenshots were captured to document CRD setup and the OpenStack Dashboard as deliverables.
 
 ## Tasks
 
