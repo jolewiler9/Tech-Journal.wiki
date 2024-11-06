@@ -9,8 +9,8 @@
 
 **Task 2: Prepare SuperMicro for Installation**
 1. Obtained the IPMI IP address.
-Connected the USB installer to the SuperMicro.
-Accessed the SuperMicro through IPMI, launching the iKVM interface.
+1. Connected the USB installer to the SuperMicro.
+1. Accessed the SuperMicro through IPMI, launching the iKVM interface.
 
 **Task 3: Install Xubuntu on SuperMicro**
 Rebooted the SuperMicro, accessed the boot menu with F11, and selected the USB drive (UDISK).
