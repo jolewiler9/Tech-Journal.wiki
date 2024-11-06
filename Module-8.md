@@ -13,15 +13,15 @@
 1. Accessed the SuperMicro through IPMI, launching the iKVM interface.
 
 **Task 3: Install Xubuntu on SuperMicro**
-Rebooted the SuperMicro, accessed the boot menu with F11, and selected the USB drive (UDISK).
-Installed Xubuntu, avoiding network-assisted installation and upgrade prompts.
-Created a simple username, configured networking per assignment specifications, and installed Chrome Remote Desktop (CRD).
-Verified the CRD service status with systemctl status chromeremotedesktop@{username} to ensure it was active.
+1. Rebooted the SuperMicro, accessed the boot menu with F11, and selected the USB drive (UDISK).
+1. Installed Xubuntu, avoiding network-assisted installation and upgrade prompts.
+1. Created a simple username, configured networking per assignment specifications, and installed Chrome Remote Desktop (CRD).
+1. Verified the CRD service status with systemctl status chromeremotedesktop@{username} to ensure it was active.
 
 **Task 4: Install OpenStack with MicroStack**
-Installed MicroStack using the command:
+1. Installed MicroStack using the command:
 `sudo snap install microstack --devmode --beta`
-Initialized MicroStack with:
+1. Initialized MicroStack with:
 `sudo microstack init --auto --control`
 
 **Task 5: Accessing OpenStack**
