@@ -25,12 +25,14 @@
 `sudo microstack init --auto --control`
 
 **Task 5: Accessing OpenStack**
-Retrieved the admin password for OpenStack with:
+1. Retrieved the admin password for OpenStack with:
 `sudo snap get microstack config.credentials.keystone-password`
-Accessed the OpenStack web interface at http://10.20.20.1 and logged in.
-Confirmed the presence of the CirrOS image and launched a test instance with:
+1. Accessed the OpenStack web interface at http://10.20.20.1 and logged in.
+1. Confirmed the presence of the CirrOS image and launched a test instance with:
 `microstack launch cirros --name test`
-SSH’d into the CirrOS instance using the generated command:
+1. SSH’d into the CirrOS instance using the generated command:
 `sudo ssh -i /home/jared/snap/microstack/common/.ssh/id_microstack cirros@10.20.20.220`
 
 ## Troubleshooting
+
+Chrome Remote Desktop: Faced black screens regularly, refusing connection, and still haven't been able to figure out the issue
