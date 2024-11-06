@@ -8,7 +8,7 @@
 1. Created a bootable USB installer with Rufus, using default settings and a 16 KB block size.
 
 **Task 2: Prepare SuperMicro for Installation**
-Obtained the IPMI IP address.
+1. Obtained the IPMI IP address.
 Connected the USB installer to the SuperMicro.
 Accessed the SuperMicro through IPMI, launching the iKVM interface.
 
