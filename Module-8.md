@@ -2,4 +2,34 @@
 
 ## Tasks
 
+**Task 1: Prepare USB Installer**
+Downloaded the Xubuntu 22.04 ISO from the X:/ drive.
+Created a bootable USB installer with Rufus, using default settings and a 16 KB block size.
+
+**Task 2: Prepare SuperMicro for Installation**
+Obtained the IPMI IP address.
+Connected the USB installer to the SuperMicro.
+Accessed the SuperMicro through IPMI, launching the iKVM interface.
+
+**Task 3: Install Xubuntu on SuperMicro**
+Rebooted the SuperMicro, accessed the boot menu with F11, and selected the USB drive (UDISK).
+Installed Xubuntu, avoiding network-assisted installation and upgrade prompts.
+Created a simple username, configured networking per assignment specifications, and installed Chrome Remote Desktop (CRD).
+Verified the CRD service status with systemctl status chromeremotedesktop@{username} to ensure it was active.
+
+**Task 4: Install OpenStack with MicroStack**
+Installed MicroStack using the command:
+`sudo snap install microstack --devmode --beta`
+Initialized MicroStack with:
+`sudo microstack init --auto --control`
+
+**Task 5: Accessing OpenStack**
+Retrieved the admin password for OpenStack with:
+`sudo snap get microstack config.credentials.keystone-password`
+Accessed the OpenStack web interface at http://10.20.20.1 and logged in.
+Confirmed the presence of the CirrOS image and launched a test instance with:
+`microstack launch cirros --name test`
+SSH’d into the CirrOS instance using the generated command:
+`sudo ssh -i /home/jared/snap/microstack/common/.ssh/id_microstack cirros@10.20.20.220`
+
 ## Troubleshooting
