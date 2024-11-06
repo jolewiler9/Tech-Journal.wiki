@@ -3,8 +3,9 @@
 ## Tasks
 
 **Task 1: Prepare USB Installer**
-Downloaded the Xubuntu 22.04 ISO from the X:/ drive.
-Created a bootable USB installer with Rufus, using default settings and a 16 KB block size.
+
+1. Downloaded the Xubuntu 22.04 ISO from the X:/ drive.
+1. Created a bootable USB installer with Rufus, using default settings and a 16 KB block size.
 
 **Task 2: Prepare SuperMicro for Installation**
 Obtained the IPMI IP address.
