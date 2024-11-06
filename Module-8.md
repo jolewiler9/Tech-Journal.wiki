@@ -35,4 +35,4 @@
 
 ## Troubleshooting
 
-Chrome Remote Desktop: Faced black screens regularly, refusing connection, and still haven't been able to figure out the issue
+**Chrome Remote Desktop:** Faced black screens regularly, refusing connection, and still haven't been able to figure out the issue
