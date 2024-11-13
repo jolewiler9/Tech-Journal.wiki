@@ -12,7 +12,7 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 * I edited /etc/sysctl.conf to persist the setting:
 
 `sudo nano /etc/sysctl.conf`
-* Uncommented: net.ipv4.ip_forward = 1
+* Uncommented: `net.ipv4.ip_forward = 1`
 
 **2. Installing KVM Dependencies:**
 
