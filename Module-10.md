@@ -40,26 +40,27 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 **2. Create Windows Server Base Image in Virt-Manager:**
 
-Configured a new virtual machine in virt-manager:
+* Configured a new virtual machine in virt-manager:
 
-**CPU:** 2 CPUs
+    * **CPU:** 2 CPUs
 
-**Memory:** 4096MB
+    * **Memory:** 4096MB
 
-**Storage:** Created a 25GB disk with Raw format in /var/lib/libvirt/images.
+    * **Storage:** Created a 25GB disk with Raw format in /var/lib/libvirt/images.
 
-**Customization:** Set disk bus to VirtIO and NIC to VirtIO.
+    * **Customization:** Set disk bus to VirtIO and NIC to VirtIO.
 
-Added two CDROMs:
+* Added two CDROMs:
 
-Primary: Windows Server ISO
+    * Primary: Windows Server ISO
 
-Secondary: VirtIO ISO for driver installation during setup.
+    * Secondary: VirtIO ISO for driver installation during setup.
 
-Windows Installation and Configuration:
+**3. Windows Installation and Configuration:**
 
-Booted the VM with the Windows Server ISO and completed setup:
-Selected Desktop Experience.
+* Booted the VM with the Windows Server ISO and completed setup:
+
+  * Selected Desktop Experience.
 Loaded VirtIO drivers for storage and network, ensuring compatibility with KVM.
 Ran initial configurations via sconfig, including setting time to EST, manual updates, and enabling RDP:
 powershell
