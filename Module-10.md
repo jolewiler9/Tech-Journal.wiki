@@ -27,4 +27,31 @@ After logging back in, I verified the group membership and started the virt-mana
 
 ## Part 2
 
+**1. Download ISO Files and VirtIO Drivers:**
+
+Downloaded VirtIO drivers and the Windows Server ISO to the /var/lib/libvirt/images directory:
+VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+Windows ISO: http://192.168.3.185/files
+Create Windows Server Base Image in Virt-Manager:
+
+Configured a new virtual machine in virt-manager:
+CPU: 2 CPUs
+Memory: 4096MB
+Storage: Created a 25GB disk with Raw format in /var/lib/libvirt/images.
+Customization: Set disk bus to VirtIO and NIC to VirtIO.
+Added two CDROMs:
+Primary: Windows Server ISO
+Secondary: VirtIO ISO for driver installation during setup.
+Windows Installation and Configuration:
+
+Booted the VM with the Windows Server ISO and completed setup:
+Selected Desktop Experience.
+Loaded VirtIO drivers for storage and network, ensuring compatibility with KVM.
+Ran initial configurations via sconfig, including setting time to EST, manual updates, and enabling RDP:
+powershell
+Copy code
+Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP
+Installed Cloudbase-Init for OpenStack integration and ran sysprep, allowing OpenStack to handle instance provisioning.
+
+
 ## Reflection
