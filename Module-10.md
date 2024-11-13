@@ -6,8 +6,9 @@ Enable IP Forwarding on OpenStack Host:
 
 To support networking between instances, I enabled IP forwarding on the OpenStack host by updating sysctl settings. I edited /etc/sysctl.conf to persist the setting:
 
-sudo vi /etc/sysctl.conf
-Uncommented: net.ipv4.ip_forward = 1
+`sudo nano /etc/sysctl.conf`
+Uncommented: `net.ipv4.ip_forward = 1`
+
 Installing KVM Dependencies:
 
 Ensured that KVM tools were installed on the OpenStack server for Windows virtualization by running:
