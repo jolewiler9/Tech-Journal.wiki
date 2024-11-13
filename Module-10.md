@@ -35,16 +35,24 @@ VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads
 
 Windows ISO: http://192.168.3.185/files
 
-**1. Create Windows Server Base Image in Virt-Manager:**
+**2. Create Windows Server Base Image in Virt-Manager:**
 
 Configured a new virtual machine in virt-manager:
-CPU: 2 CPUs
-Memory: 4096MB
-Storage: Created a 25GB disk with Raw format in /var/lib/libvirt/images.
-Customization: Set disk bus to VirtIO and NIC to VirtIO.
+
+**CPU:** 2 CPUs
+
+**Memory:** 4096MB
+
+**Storage:** Created a 25GB disk with Raw format in /var/lib/libvirt/images.
+
+**Customization:** Set disk bus to VirtIO and NIC to VirtIO.
+
 Added two CDROMs:
+
 Primary: Windows Server ISO
+
 Secondary: VirtIO ISO for driver installation during setup.
+
 Windows Installation and Configuration:
 
 Booted the VM with the Windows Server ISO and completed setup:
