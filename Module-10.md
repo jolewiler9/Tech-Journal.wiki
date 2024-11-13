@@ -111,4 +111,5 @@ Verified connectivity by pinging the floating IP and establishing an RDP session
 This milestone provided a complex look at OpenStack’s process for creating and deploying a Windows Server instance. The experience highlighted the additional configuration and steps required when working with Windows on a Linux-based virtualization platform. Unlike the vSphere deployment, where Windows integration was more straightforward due to built-in support, OpenStack required manual VirtIO driver setup, IP forwarding, and additional image preparation to ensure compatibility.
 
 **Networking Summary**
+
 The virtual networking in OpenStack used for this deployment involves internal and external IPs. The sys350 network provides an isolated subnet for instance communication, while floating IPs facilitate NAT-based access for external traffic. This setup allows internal network security while still enabling remote access through OpenStack’s external network configuration.
