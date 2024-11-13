@@ -5,11 +5,11 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 **1. Enable IP Forwarding on OpenStack Host:**
 
-To support networking between instances, I enabled IP forwarding on the OpenStack host by updating sysctl settings. I edited /etc/sysctl.conf to persist the setting:
+* To support networking between instances, I enabled IP forwarding on the OpenStack host by updating sysctl settings. I edited /etc/sysctl.conf to persist the setting:
 
 `sudo nano /etc/sysctl.conf`
 
-Uncommented: `net.ipv4.ip_forward = 1`
+* Uncommented: `net.ipv4.ip_forward = 1`
 
 **2. Installing KVM Dependencies:**
 
