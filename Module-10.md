@@ -11,7 +11,7 @@ To support networking between instances, I enabled IP forwarding on the OpenStac
 
 Uncommented: `net.ipv4.ip_forward = 1`
 
-**1. Installing KVM Dependencies:**
+**2. Installing KVM Dependencies:**
 
 Ensured that KVM tools were installed on the OpenStack server for Windows virtualization by running:
 
