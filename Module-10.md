@@ -60,13 +60,15 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 * Booted the VM with the Windows Server ISO and completed setup:
 
-  * Selected Desktop Experience.
-Loaded VirtIO drivers for storage and network, ensuring compatibility with KVM.
-Ran initial configurations via sconfig, including setting time to EST, manual updates, and enabling RDP:
-powershell
-Copy code
-Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP
-Installed Cloudbase-Init for OpenStack integration and ran sysprep, allowing OpenStack to handle instance provisioning.
+  * Selected **Desktop Experience.**
+
+  * Loaded VirtIO drivers for storage and network, ensuring compatibility with KVM.
+
+  * Ran initial configurations via sconfig, including setting time to EST, manual updates, and enabling RDP:
+
+  * `Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP`
+
+  * Installed Cloudbase-Init for OpenStack integration and ran sysprep, allowing OpenStack to handle instance provisioning.
 
 
 ## Reflection
