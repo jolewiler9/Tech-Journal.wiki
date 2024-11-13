@@ -34,9 +34,9 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 * Downloaded VirtIO drivers and the Windows Server ISO to the `/var/lib/libvirt/images` directory:
 
-* * VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+ * VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
-* * Windows ISO: http://192.168.3.185/files
+ * Windows ISO: http://192.168.3.185/files
 
 **2. Create Windows Server Base Image in Virt-Manager:**
 
