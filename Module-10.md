@@ -29,10 +29,13 @@ After logging back in, I verified the group membership and started the virt-mana
 
 **1. Download ISO Files and VirtIO Drivers:**
 
-Downloaded VirtIO drivers and the Windows Server ISO to the /var/lib/libvirt/images directory:
+Downloaded VirtIO drivers and the Windows Server ISO to the `/var/lib/libvirt/images` directory:
+
 VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+
 Windows ISO: http://192.168.3.185/files
-Create Windows Server Base Image in Virt-Manager:
+
+**1. Create Windows Server Base Image in Virt-Manager:**
 
 Configured a new virtual machine in virt-manager:
 CPU: 2 CPUs
