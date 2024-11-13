@@ -66,7 +66,7 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
   * Ran initial configurations via sconfig, including setting time to EST, manual updates, and enabling RDP:
 
-  * `Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP`
+    * `Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP`
 
   * Installed Cloudbase-Init for OpenStack integration and ran sysprep, allowing OpenStack to handle instance provisioning.
 
