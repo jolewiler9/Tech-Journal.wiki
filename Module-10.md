@@ -2,7 +2,8 @@
 This milestone was dedicated to creating and deploying a Windows Server GUI image on OpenStack to confirm compatibility with Windows-based virtual machines.
 
 ## Part 1: Prerequisites and System Setup
-1. Enable IP Forwarding on OpenStack Host:
+
+**1. Enable IP Forwarding on OpenStack Host:**
 
 To support networking between instances, I enabled IP forwarding on the OpenStack host by updating sysctl settings. I edited /etc/sysctl.conf to persist the setting:
 
@@ -10,7 +11,7 @@ To support networking between instances, I enabled IP forwarding on the OpenStac
 
 Uncommented: `net.ipv4.ip_forward = 1`
 
-1. Installing KVM Dependencies:
+**1. Installing KVM Dependencies:**
 
 Ensured that KVM tools were installed on the OpenStack server for Windows virtualization by running:
 
