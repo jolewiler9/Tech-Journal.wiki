@@ -28,7 +28,7 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 * After logging back in, I verified the group membership and started the `virt-manager` GUI.
 
-## Part 2
+## Part 2: Image Creation and Configuration
 
 **1. Download ISO Files and VirtIO Drivers:**
 
@@ -70,5 +70,36 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
   * Installed Cloudbase-Init for OpenStack integration and ran sysprep, allowing OpenStack to handle instance provisioning.
 
+## Part 3: Importing and Deploying the Image on OpenStack
+
+**1. Network and Security Group Configuration:**
+
+* Created a new OpenStack network (`sys350`) with a subnet (`10.20.30.0/24`) and enabled DHCP.
+
+* Configured security groups to allow **SSH**, **RDP**, and **ICMP**.
+
+* Allocated a floating IP for external access and set up a keypair for SSH access.
+
+**2. Importing the Windows Image:**
+
+* Transferred the Windows Server 2019 image to my desktop, then imported it into OpenStack:
+
+`microstack.openstack image create --disk-format raw --min-disk 0 --min-ram 0 --file ~/Desktop/win2019.img --public winsrv2019`
+
+Creating and Launching an Instance:
+
+Defined a custom flavor with the required specs:
+
+microstack.openstack flavor create --ram 4096 --disk 30 --vcpus 2 mediumbigsys350
+Launched an instance from the imported image:
+
+microstack.openstack server create --flavor mediumbigsys350 --image winsrv2019 --network sys350 --key-name sys350 sys350-server19instance
+Added the instance to the sys350securitygroup to ensure it followed defined security protocols.
+Assigning Floating IP and Testing Connectivity:
+
+Associated a floating IP with the instance to allow external RDP and ICMP access:
+
+microstack.openstack server add floating ip sys350-server19instance <floating_ip>
+Verified connectivity by pinging the floating IP and establishing an RDP session via Remmina.
 
 ## Reflection
