@@ -16,27 +16,27 @@ This milestone was dedicated to creating and deploying a Windows Server GUI imag
 
 **2. Installing KVM Dependencies:**
 
-Ensured that KVM tools were installed on the OpenStack server for Windows virtualization by running:
+* Ensured that KVM tools were installed on the OpenStack server for Windows virtualization by running:
 
 `sudo apt upgrade`
 
 `sudo apt install qemu-kvm libvirt-daemon-system bridge-utils virtinst virt-manager`
 
-**User Permissions:** Added my user to the libvirt group for permission to use KVM:
+* **User Permissions:** Added my user to the libvirt group for permission to use KVM:
 
 `sudo usermod -aG libvirt`
 
-After logging back in, I verified the group membership and started the virt-manager GUI.
+* After logging back in, I verified the group membership and started the `virt-manager` GUI.
 
 ## Part 2
 
 **1. Download ISO Files and VirtIO Drivers:**
 
-Downloaded VirtIO drivers and the Windows Server ISO to the `/var/lib/libvirt/images` directory:
+* Downloaded VirtIO drivers and the Windows Server ISO to the `/var/lib/libvirt/images` directory:
 
-VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
+* * VirtIO Drivers: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
-Windows ISO: http://192.168.3.185/files
+* * Windows ISO: http://192.168.3.185/files
 
 **2. Create Windows Server Base Image in Virt-Manager:**
 
