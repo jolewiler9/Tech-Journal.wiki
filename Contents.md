@@ -9,4 +9,5 @@ This journal is for the use of documenting key points and topics throughout my c
 * [SEC-350-02](https://github.com/jolewiler9/Tech-Journal/wiki/SEC‐350‐01)
 * [SEC-335-215](https://github.com/jolewiler9/Tech-Journal/wiki/SEC‐335-215)
 * [[SYS-350-01]]
+* [[SYS-480-01]]
 
