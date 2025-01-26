@@ -70,7 +70,7 @@ Wait for the installation to complete, then remove the USB drive and reboot.
 
 **Initial Configuration**
 
-* From the ESXi Direct Console Interface (DCUI), select Configure Management Network.
+From the ESXi Direct Console Interface (DCUI), select Configure Management Network.
 
 Configure IPv4 and DNS settings based on the course spreadsheet:
 
@@ -84,19 +84,20 @@ Configure IPv4 and DNS settings based on the course spreadsheet:
 
 Ensure the physical network cables are properly connected.
 
-Verify connectivity by accessing the ESXi web interface from a browser (e.g., https://192.168.3.x).
+Verify connectivity by accessing the ESXi web interface from a browser (e.g., https://192.168.3.231).
 
-Part 2: Configuring Datastores
+### Part 2: Configuring Datastores
+(_My machine had no second datastore, but if its needed_)
 
-Log in to the ESXi web interface.
+* Log in to the ESXi web interface.
 
-Navigate to the Storage tab.
+* Navigate to the Storage tab.
 
 Select New Datastore and:
 
-Choose your secondary disk.
+* Choose your secondary disk.
 
-Name the datastore (e.g., datastore2-superXX).
+* Name the datastore (e.g., datastore2-super31).
 
 Rename the default datastore to reflect your environment.
 
