@@ -68,6 +68,14 @@
 
 ### Part 2: Capturing and Analyzing Network Traffic
 
+**To generate traffic we'll do a few tests:**
+
+1. ping to google.com and champlain.edu
+
+2. curl or wget to ashemery.com
+
+3. Downloading the SysInternal suite
+
 **Steps:**
 
 1. Start capturing network traffic:
@@ -82,37 +90,33 @@
 
 * Download the SysInternal suite
 
-Stop capturing traffic using Ctrl+C
+3. Stop capturing traffic using Ctrl+C
 
-Analyze the PCAP file:
+4. Analyze the PCAP file:
 
-sudo /opt/zeek/bin/zeek -Cr goad.pcap
+`sudo /opt/zeek/bin/zeek -Cr goad.pcap`
 
-Use the file command:
+5. Use the file command:
 
-file goad.pcap
+`file goad.pcap`
 
-Deliverable 2.1: Screenshot of the file command result.
+**Deliverable 2.1: Screenshot of the file command result.**
 
-Check the number of files created:
+**Deliverable 2.2: Number and purpose of the files.**
 
-ls
+6. View the contents of conn.log:
 
-Deliverable 2.2: Number and purpose of the files.
+`cat conn.log`
 
-View the contents of conn.log:
+**Deliverable 2.3: Explain the headers (e.g., ts, uid, id.orig_h).**
 
-cat conn.log
+7. Parse results with zeek-cut:
 
-Deliverable 2.3: Explain the headers (e.g., ts, uid, id.orig_h).
+`cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto`
 
-Parse results with zeek-cut:
+**Deliverable 2.4: Results and explanation of how to add duration and a unique identifier.**
 
-cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto
-
-Deliverable 2.4: Results and explanation of how to add duration and a unique identifier.
-
-Locate domain details:
+8. Locate domain details:
 
 Identify where you found information about the domains accessed.
 
