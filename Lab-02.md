@@ -42,7 +42,7 @@
 
 1. Copy Zeek script from Kali to Ubuntu:
 
-`scp extract-all-files.zeek username@192.168.56.201:~/traffic`
+   `scp extract-all-files.zeek username@192.168.56.201:~/traffic`
 
 2. Modify the .bashrc file and update PATH:
 
