@@ -68,17 +68,17 @@
 
 **Steps:**
 
-* Start capturing network traffic:
+1. Start capturing network traffic:
 
-`sudo /opt/zeek/bin/zeek -i <interface> -C -w goad.pcap`
+   `sudo /opt/zeek/bin/zeek -i <interface> -C -w goad.pcap`
 
-* Generate network traffic:
+2. Generate network traffic:
 
-1. Ping `google.com` and `champlain.edu`
+* Ping `google.com` and `champlain.edu`
 
-1. Run `curl` or `wget` to `ashemery.com`
+* Run `curl` or `wget` to `ashemery.com`
 
-1. Download the SysInternal suite
+* Download the SysInternal suite
 
 Stop capturing traffic using Ctrl+C
 
