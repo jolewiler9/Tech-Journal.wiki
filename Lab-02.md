@@ -18,20 +18,20 @@
 
 1. Reflect on your learning.
 
-Part 1: Installing Zeek
+### Part 1: Installing Zeek
 
-Steps:
+**Steps:**
 
-Access the Ubuntu Linux System via SSH:
+* Access the Ubuntu Linux System via SSH:
 
 ssh username@192.168.56.201
 
-Add Zeek repository and install:
+* Add Zeek repository and install:
 
-echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
-curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
-sudo apt update
-sudo apt install zeek-6.0
+`echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list`
+`curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null`
+`sudo apt update`
+`sudo apt install zeek-6.0`
 
 Create a directory for traffic analysis:
 
