@@ -204,4 +204,4 @@ Clear Zeek and Windows logs before proceeding. For Windows just repeat the proce
 
 **Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).**
 
-Part 6: Reflection
+### Part 6: Reflection
