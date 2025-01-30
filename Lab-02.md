@@ -138,7 +138,7 @@
 
 3. Explore commands using `help`
 
-Deliverable 3.2:
+**Deliverable 3.2:**
 
 * Disk usage stats
 
