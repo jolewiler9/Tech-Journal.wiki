@@ -118,7 +118,7 @@
 
 8. Locate domain details:
 
-* Identify where you found information about the domains accessed.
+   * Identify where you found information about the domains accessed.
 
 Deliverable 2.5: Details for each of the three tests.
 
