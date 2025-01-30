@@ -120,97 +120,88 @@
 
    * Identify where you found information about the domains accessed.
 
-Deliverable 2.5: Details for each of the three tests.
+**Deliverable 2.5: Details for each of the three tests.**
 
-Part 3: Configuring Zeek using ZeekControl
+### Part 3: Configuring Zeek using ZeekControl
 
-Steps:
+**Steps:**
 
-Start ZeekControl:
+1. Start ZeekControl:
 
-sudo /opt/zeek/bin/zeekctl
+`sudo /opt/zeek/bin/zeekctl`
 
-Check the deployment status:
+2. Check the deployment status:
 
-status
+`status`
 
-Deliverable 3.1: Status of Zeek, deployment type, where it’s running, and start time.
+**Deliverable 3.1: Status of Zeek, deployment type, where it’s running, and start time.**
 
-Explore commands using help:
-
-help
+3. Explore commands using `help`
 
 Deliverable 3.2:
 
-Disk usage stats.
+* Disk usage stats
 
-Loaded scripts.
+* Loaded scripts
 
-Purpose of the deploy command.
+* Purpose of the deploy command
 
-Locations of zeekbase and zeekscriptdir.
+* Locations of zeekbase and zeekscriptdir
 
-Running version of Zeek.
+* Running version of Zeek
 
-Log storage location.
+* Log storage location
 
-Part 4: Using Zeek Scripts
+### Part 4: Using Zeek Scripts
 
-Steps:
+**Steps:**
 
-Create directories for each PCAP file:
+1. Create directories for each PCAP file:
 
-mkdir ~/traffic/pcap1 ~/traffic/pcap2
+`mkdir ~/traffic/pcap1 ~/traffic/pcap2`
 
-Run Zeek with the script:
+2. Run Zeek with the script:
 
-cd ~/traffic/pcap1
-sudo /opt/zeek/bin/zeek -Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap extract-all-files.zeek
+`cd ~/traffic/pcap1`
 
-Deliverable 4.1: Changes in the directory after running the script.
+`sudo /opt/zeek/bin/zeek -Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap extract-all-files.zeek`
 
-Check file types:
+**Deliverable 4.1: Changes in the directory after running the script.**
 
-file *
+3. Check file types:
 
-Deliverable 4.2: Explanation of file types.
+`file *`
 
-Identify file origins:
+**Deliverable 4.2: Explanation of file types.**
 
-Determine where each file came from.
+4. Identify file origins:
 
-Deliverable 4.3: Explanation of file origins.
+   * Determine where each file came from.
 
-Part 5: Traffic Analysis using Zeek + Friends
+**Deliverable 4.3: Explanation of file origins.**
 
-Task 1: Clearing Windows Event Logs
+### Part 5: Traffic Analysis using Zeek + Friends
 
-for /F "tokens=*" %1 in ('wevtutil.exe el') DO wevtutil.exe cl "%1"
+1. Clear Windows Event Logs:
 
-Task 2: CrackMapExec Discovery
+`for /F "tokens=*" %1 in ('wevtutil.exe el') DO wevtutil.exe cl "%1"`
 
-sudo crackmapexec smb 192.168.56.1/24
+2. Utilize CrackMapExec discovery:
 
-Deliverable 5.1: Screenshots and explanation of Zeek logs related to CrackMapExec traffic.
+`sudo crackmapexec smb 192.168.56.1/24`
 
-Task 3: Clearing Logs
+**Deliverable 5.1: Screenshots and explanation of Zeek logs related to CrackMapExec traffic.**
 
-Clear Zeek and Windows logs before proceeding.
+3. Clear the logs:
 
-Task 4: Nmap Scan
+Clear Zeek and Windows logs before proceeding. For Windows just repeat the process same as before, for zeek, enter the `/traffic` directory and delete all the `.log` files
 
-sudo nmap -Pn -p- -sC -sV -oA full_scan_goad 192.168.56.10-12,22-23
+4. Start Nmap scan
 
-Deliverable 5.3: Zeek logs related to Nmap traffic, with explanations and screenshots.
+`sudo nmap -Pn -p- -sC -sV -oA full_scan_goad 192.168.56.10-12,22-23`
 
-Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).
+**Deliverable 5.3: Zeek logs related to Nmap traffic, with explanations and screenshots.**
+
+**Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).**
 
 Part 6: Reflection
-
-Reflect on key takeaways from the lab, including:
-
-Zeek configuration and usage.
-
-How Zeek aids in detecting and analyzing suspicious network traffic.
-
-Any challenges faced and how they were addressed.
