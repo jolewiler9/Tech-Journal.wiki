@@ -38,29 +38,29 @@
 
 1. Create a directory for traffic analysis:
 
-`mkdir ~/traffic`
+   `mkdir ~/traffic`
 
 1. Copy Zeek script from Kali to Ubuntu:
 
 `scp extract-all-files.zeek username@192.168.56.201:~/traffic`
 
-1. Modify the .bashrc file and update PATH:
+2. Modify the .bashrc file and update PATH:
 
-`nano ~/.bashrc`
+   `nano ~/.bashrc`
 
-1. Add at the end of the file:
+3. Add at the end of the file:
 
-`PATH=$PATH:/opt/zeek/bin`
+   `PATH=$PATH:/opt/zeek/bin`
 
-`export PATH`
+   `export PATH`
 
-1. Save and exit, then run:
+4. Save and exit, then run:
 
-`source ~/.bashrc`
+   `source ~/.bashrc`
 
-1. Verify installation:
+5. Verify installation:
 
-`zeek --version`
+   `zeek --version`
 
 **Deliverable 1.1: Provide a screenshot showing the Zeek version.**
 
