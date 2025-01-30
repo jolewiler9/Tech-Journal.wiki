@@ -22,11 +22,11 @@
 
 **Steps:**
 
-* Access the Ubuntu Linux System via SSH:
+1. Access the Ubuntu Linux System via SSH:
 
 `ssh username@192.168.56.201`
 
-* Add Zeek repository and install:
+2. Add Zeek repository and install:
 
 `echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list`
 
@@ -36,29 +36,29 @@
 
 `sudo apt install zeek-6.0`
 
-1. Create a directory for traffic analysis:
+3. Create a directory for traffic analysis:
 
    `mkdir ~/traffic`
 
-1. Copy Zeek script from Kali to Ubuntu:
+4. Copy Zeek script from Kali to Ubuntu:
 
    `scp extract-all-files.zeek username@192.168.56.201:~/traffic`
 
-2. Modify the .bashrc file and update PATH:
+5. Modify the .bashrc file and update PATH:
 
    `nano ~/.bashrc`
 
-3. Add at the end of the file:
+   Add at the end of the file:
 
    `PATH=$PATH:/opt/zeek/bin`
 
    `export PATH`
 
-4. Save and exit, then run:
+   Save and exit, then run:
 
    `source ~/.bashrc`
 
-5. Verify installation:
+6. Verify installation:
 
    `zeek --version`
 
