@@ -36,29 +36,29 @@
 
 `sudo apt install zeek-6.0`
 
-* Create a directory for traffic analysis:
+1. Create a directory for traffic analysis:
 
 `mkdir ~/traffic`
 
-* Copy Zeek script from Kali to Ubuntu:
+1. Copy Zeek script from Kali to Ubuntu:
 
 `scp extract-all-files.zeek username@192.168.56.201:~/traffic`
 
-* Modify the .bashrc file and update PATH:
+1. Modify the .bashrc file and update PATH:
 
 `nano ~/.bashrc`
 
-* Add at the end of the file:
+1. Add at the end of the file:
 
 `PATH=$PATH:/opt/zeek/bin`
 
 `export PATH`
 
-* Save and exit, then run:
+1. Save and exit, then run:
 
 `source ~/.bashrc`
 
-* Verify installation:
+1. Verify installation:
 
 `zeek --version`
 
