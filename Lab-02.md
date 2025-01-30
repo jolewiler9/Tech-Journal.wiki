@@ -24,7 +24,7 @@
 
 1. Access the Ubuntu Linux System via SSH:
 
-`ssh username@192.168.56.201`
+   `ssh username@192.168.56.201`
 
 2. Add Zeek repository and install:
 
