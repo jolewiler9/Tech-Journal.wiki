@@ -24,7 +24,7 @@
 
 * Access the Ubuntu Linux System via SSH:
 
-ssh username@192.168.56.201
+`ssh username@192.168.56.201`
 
 * Add Zeek repository and install:
 
@@ -36,48 +36,49 @@ ssh username@192.168.56.201
 
 `sudo apt install zeek-6.0`
 
-Create a directory for traffic analysis:
+* Create a directory for traffic analysis:
 
-mkdir ~/traffic
+`mkdir ~/traffic`
 
-Copy Zeek script from Kali to Ubuntu:
+* Copy Zeek script from Kali to Ubuntu:
 
-scp extract-all-files.zeek username@192.168.56.201:~/traffic
+`scp extract-all-files.zeek username@192.168.56.201:~/traffic`
 
-Modify the .bashrc file and update PATH:
+* Modify the .bashrc file and update PATH:
 
-nano ~/.bashrc
+`nano ~/.bashrc`
 
-Add at the end of the file:
+* Add at the end of the file:
 
-PATH=$PATH:/opt/zeek/bin
-export PATH
+`PATH=$PATH:/opt/zeek/bin`
 
-Save and exit, then run:
+`export PATH`
 
-source ~/.bashrc
+* Save and exit, then run:
 
-Verify installation:
+`source ~/.bashrc`
 
-zeek --version
+* Verify installation:
 
-Deliverable 1.1: Provide a screenshot showing the Zeek version.
+`zeek --version`
 
-Part 2: Capturing and Analyzing Network Traffic
+**Deliverable 1.1: Provide a screenshot showing the Zeek version.**
 
-Steps:
+### Part 2: Capturing and Analyzing Network Traffic
 
-Start capturing network traffic:
+**Steps:**
 
-sudo /opt/zeek/bin/zeek -i <interface> -C -w goad.pcap
+* Start capturing network traffic:
 
-Generate network traffic:
+`sudo /opt/zeek/bin/zeek -i <interface> -C -w goad.pcap`
 
-Ping google.com and champlain.edu
+* Generate network traffic:
 
-Run curl or wget to ashemery.com
+1. Ping `google.com` and `champlain.edu`
 
-Download the SysInternal suite
+1. Run `curl` or `wget` to `ashemery.com`
+
+1. Download the SysInternal suite
 
 Stop capturing traffic using Ctrl+C
 
