@@ -108,9 +108,9 @@
 
 `cat conn.log`
 
-**Deliverable 2.3: Explain the headers (e.g., ts, uid, id.orig_h).**
+**Deliverable 2.3: Explain the headers (e.g., `ts`, `uid`, `id.orig_h`).**
 
-7. Parse results with zeek-cut:
+7. Parse results with `zeek-cut`:
 
 `cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto`
 
@@ -118,7 +118,7 @@
 
 8. Locate domain details:
 
-Identify where you found information about the domains accessed.
+* Identify where you found information about the domains accessed.
 
 Deliverable 2.5: Details for each of the three tests.
 
