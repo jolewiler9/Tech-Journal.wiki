@@ -201,11 +201,13 @@ For when, after deploying zeek, you can again run `status`
 
 **Deliverable 3.2:**
 
-* Disk usage stats
+*** Disk usage stats**
+
+Use `df`
 
 ![zeekdeliv3-2-1](https://github.com/user-attachments/assets/35a22ecb-fc8e-4841-8082-6f65cfb32723)
 
-* Loaded scripts
+*** Loaded scripts**
 
 ![zeekdeliv3-2-2](https://github.com/user-attachments/assets/885364cb-e499-4272-9127-565964c19411)
 
