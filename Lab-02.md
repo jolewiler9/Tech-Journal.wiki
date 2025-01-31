@@ -199,8 +199,6 @@ For where, run `config`
 For when, after deploying zeek, you can again run `status`
 ![zeekdeliv3-1-4](https://github.com/user-attachments/assets/71296e26-e1ec-4141-9d1f-71b9c737b90d)
 
-3. Explore commands using `help`
-
 **Deliverable 3.2:**
 
 * Disk usage stats
