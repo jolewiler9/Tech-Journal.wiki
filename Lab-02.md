@@ -76,7 +76,7 @@
 
 2. curl or wget to ashemery.com
 
-3. Downloading the SysInternal suite
+3. Download the SysInternal suite with wget
 
 **Steps:**
 
