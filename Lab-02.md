@@ -201,23 +201,45 @@ For when, after deploying zeek, you can again run `status`
 
 **Deliverable 3.2:**
 
-*** Disk usage stats**
+* **Disk usage stats**
 
 Use `df`
 
 ![zeekdeliv3-2-1](https://github.com/user-attachments/assets/35a22ecb-fc8e-4841-8082-6f65cfb32723)
 
-*** Loaded scripts**
+* **Loaded scripts**
+
+Use `scripts`
 
 ![zeekdeliv3-2-2](https://github.com/user-attachments/assets/885364cb-e499-4272-9127-565964c19411)
 
-* Purpose of the deploy command
+* **Purpose of the deploy command**
 
-* Locations of zeekbase and zeekscriptdir
+ZeekControl's deploy command will do a few things:
 
-* Running version of Zeek
+   * Perform initial setup (if first boot)
+   * Restarts the zeek service
+   * Updates any configurations and applies any changes
 
-* Log storage location
+* **Locations of zeekbase and zeekscriptdir**
+
+Using the `config` command will print out, among a lot of other information, the zeekbase and zeekscriptdir file paths.
+
+In my case zeekbase is located in `/opt/zeek` and zeekscriptdir is located in `opt/zeek/share/zeek`
+
+![zeekdeliv3-2-3](https://github.com/user-attachments/assets/a5fc4aae-9e48-458a-a14c-b3acfa7d86cc)
+
+* **Running version of Zeek**
+
+This is also found in `config`
+
+![zeekdeliv3-2-4](https://github.com/user-attachments/assets/cf8e9a2c-abd3-46b2-92a6-b06c9d9fb03c)
+
+* **Log storage location**
+
+Once again, found with `config`
+
+![zeekdeliv3-2-5](https://github.com/user-attachments/assets/8b33f11f-0b73-4478-9261-e6e25926ae0f)
 
 ### Part 4: Using Zeek Scripts
 
@@ -234,6 +256,42 @@ Use `df`
 `sudo /opt/zeek/bin/zeek -Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap extract-all-files.zeek`
 
 **Deliverable 4.1: Changes in the directory after running the script.**
+
+Both directories we're flooded with new log files.
+
+Trickbot-infection-in-AD-environment.pcap:
+
+* conn.log
+
+* http.log
+
+* packet_filter.log
+
+* smb_mapping.log
+
+* x509.log
+
+* analyzer.log
+
+* dce_rpc.log
+
+* kerberos.log
+
+* pe.log
+
+* ssl.log
+
+* dns.log
+
+* files.log
+
+* ntlm.log
+
+* smb_files.log
+
+* weird.log
+
+* extract_files directory
 
 
 
