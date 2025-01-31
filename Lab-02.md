@@ -343,6 +343,10 @@ Diving into the other logs, the `files.log` file contains more information about
 
 ![zeekdeliv5-1-1](https://github.com/user-attachments/assets/704bd7b6-cf36-405c-838f-183dc4cc6f2e)
 
+The screenshot above aims to show evidence of the CrackMapExec traffic. It shows two separate log files I parsed, with them being the `conn.log` and `dce_rpc.log` files. The first terminal within the `conn.log` file shows persistent connections across the network, all utilizing port 445, which is used by the SMB protocol.
+
+The following terminal inside the `dce_rpc.log` file shows one of those 445 connections and shows it invoking the `\\pipe\\LSM_API_service` which through some research is used to query Terminal Services on the target. TermSrvEnumeration is also an operation used in user or session enumeration. This shows heavy evidence of being from CrackMapExec.
+
 **Deliverable 5.2: Windows Event Logs**
 
 * Network Connections
