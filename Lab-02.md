@@ -160,14 +160,12 @@ When running that command, we received a much more readable report of the origin
 
 The command would then be:
 
-`cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto **uid** **duration**`
-8. Locate domain details:
+`cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto uid duration`
 
-   * Identify where you found information about the domains accessed.
-
-**Deliverable 2.5: Details for each of the three tests.**
+**Deliverable 2.5: Domain Details for each of the three tests.**
 
 ![zeekdeliv2-5](https://github.com/user-attachments/assets/248c48df-fbe1-4adc-8cc1-b3c49401dc68)
+When looking for domain details, I simply needed to look into the `dns.log` file. Using `zeek-cut` you can parse out the domain name specifically from all the entries. 
 
 ### Part 3: Configuring Zeek using ZeekControl
 
