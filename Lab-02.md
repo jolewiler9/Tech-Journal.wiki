@@ -359,7 +359,7 @@ The following terminal inside the `dce_rpc.log` file shows one of those 445 conn
 ![zeekdeliv5-2-3](https://github.com/user-attachments/assets/017d18ca-5d11-4856-be8e-ac4b2bc3d415)
 
 * Weird User Logon/Logoff
-![zeekdeliv5-2-4](https://github.com/user-attachments/assets/9b150921-71e3-4faf-96ba-cb7569e71c28)
+![zeekdeliv5-2-2](https://github.com/user-attachments/assets/3fb3db72-1a3b-46be-9f20-09f36e717a29)
 
 * Other findings?
 ![zeekdeliv5-2-5](https://github.com/user-attachments/assets/518bcf67-c60f-493a-bea2-02e2ff5a8a72)
