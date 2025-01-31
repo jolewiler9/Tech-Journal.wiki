@@ -293,7 +293,25 @@ Trickbot-infection-in-AD-environment.pcap:
 
 * extract_files directory
 
+Trickbot-infection-on-single-host.pcap:
 
+* conn.log
+
+* files.log
+
+* packet_filter.log
+
+* ssl.log
+
+* dns.log
+
+* http.log
+
+* pe.log
+
+* x509.log
+
+* extract_files directory
 
 3. Check file types:
 
@@ -301,13 +319,15 @@ Trickbot-infection-in-AD-environment.pcap:
 
 **Deliverable 4.2: How can we check what file types are extracted?.**
 
-4. Identify file origins:
-
-   * Determine where each file came from.
+When looking in the extracted files directory, it contains an extension that mentions HTTP and SSL. It looks like what was extracted was reconstructed artifacts from various HTTP and SSL traffic. The HTTP or SSL acts as an identifier, showing it was extracted from either an HTTP or SSL session accordingly.
 
 **Deliverable 4.3: Explanation of file origins.**
 
 ![zeekdeliv4-3-1](https://github.com/user-attachments/assets/38d92187-8435-4492-af66-1f2010081a82)
+
+Knowing what I mentioned previously, it shows the file format has meaning (like it always does really) and looking deeper, it points to a `uid`.
+
+Diving into the other logs, the `files.log` file contains more information about the files themselves. Using the identifier from files in the `extract-files` directory, we can compare them with the identifiers of the files in `files.log`, which will also point to the address that it came from. 
 
 ### Part 5: Traffic Analysis using Zeek + Friends
 
