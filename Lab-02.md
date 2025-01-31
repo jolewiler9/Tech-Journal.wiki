@@ -167,7 +167,7 @@ The command would then be:
 ![zeekdeliv2-5](https://github.com/user-attachments/assets/248c48df-fbe1-4adc-8cc1-b3c49401dc68)
 When looking for domain details, I simply needed to look into the `dns.log` file. Using `zeek-cut` you can parse out the domain name specifically from all the entries.
 
-The screenshot above lacks the domains from the earlier tests, as interestingly, I never received a `dns.log` after running those tests. Though, this shows how the domains would be displayed, 
+The screenshot above lacks the domains from the earlier tests, as interestingly, I never received a `dns.log` after running those tests. Though, this shows how the domains would be displayed, had that been the case.
 
 ### Part 3: Configuring Zeek using ZeekControl
 
@@ -183,12 +183,16 @@ The screenshot above lacks the domains from the earlier tests, as interestingly,
 
 **Deliverable 3.1: Status of Zeek, deployment type, where it’s running, and start time.**
 
+For status, you simply run `status`
 ![zeekdeliv3-1-1](https://github.com/user-attachments/assets/4d0a87ed-fe52-4122-ad0d-5a46eb9a9e87)
 
+For deployment type, run `nodes`
 ![zeekdeliv3-1-2](https://github.com/user-attachments/assets/657c00c3-1057-46aa-9b0b-460003676e86)
 
+For where, run `config`
 ![zeekdeliv3-1-3](https://github.com/user-attachments/assets/12c76646-a224-43f9-8ef2-782ba837dabd)
 
+For when, after deploying zeek, you can again run `status`
 ![zeekdeliv3-1-4](https://github.com/user-attachments/assets/71296e26-e1ec-4141-9d1f-71b9c737b90d)
 
 3. Explore commands using `help`
