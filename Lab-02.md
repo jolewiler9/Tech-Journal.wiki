@@ -183,15 +183,19 @@ The screenshot above lacks the domains from the earlier tests, as interestingly,
 
 **Deliverable 3.1: Status of Zeek, deployment type, where it’s running, and start time.**
 
+1. **Status**
 For status, you simply run `status`
 ![zeekdeliv3-1-1](https://github.com/user-attachments/assets/4d0a87ed-fe52-4122-ad0d-5a46eb9a9e87)
 
+2. **Deployment Type**
 For deployment type, run `nodes`
 ![zeekdeliv3-1-2](https://github.com/user-attachments/assets/657c00c3-1057-46aa-9b0b-460003676e86)
 
+3. **Where is it running**
 For where, run `config`
 ![zeekdeliv3-1-3](https://github.com/user-attachments/assets/12c76646-a224-43f9-8ef2-782ba837dabd)
 
+4. **When did it start**
 For when, after deploying zeek, you can again run `status`
 ![zeekdeliv3-1-4](https://github.com/user-attachments/assets/71296e26-e1ec-4141-9d1f-71b9c737b90d)
 
