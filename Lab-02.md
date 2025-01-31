@@ -249,4 +249,19 @@ Clear Zeek and Windows logs before proceeding. For Windows just repeat the proce
 
 **Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).**
 
+* Network Connections
+![zeekdeliv5-4-1](https://github.com/user-attachments/assets/0e370fa1-211a-43bc-b6cc-50e1043168d5)
+
+* Null Sessions
+![zeekdeliv5-4-2](https://github.com/user-attachments/assets/31bc9c17-5a16-4e5a-870a-07440710bb6a)
+
+* User Enumeration
+![zeekdeliv5-4-3](https://github.com/user-attachments/assets/6fb134ba-aff8-4425-a667-278544a715bb)
+
+* Weird User Logon/Logoff
+![zeekdeliv5-4-4](https://github.com/user-attachments/assets/d9d8caa6-4633-43f7-bedd-d385ff65809c)
+
+* Other findings?
+![zeekdeliv5-4-5](https://github.com/user-attachments/assets/adec8736-1535-4169-acd9-632d7c03fd7f)
+
 ### Part 6: Reflection
