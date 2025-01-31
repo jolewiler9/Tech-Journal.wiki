@@ -246,6 +246,9 @@ Clear Zeek and Windows logs before proceeding. For Windows just repeat the proce
 `sudo nmap -Pn -p- -sC -sV -oA full_scan_goad 192.168.56.10-12,22-23`
 
 **Deliverable 5.3: Zeek logs related to Nmap traffic, with explanations and screenshots.**
+![zeekdeliv5-3-1](https://github.com/user-attachments/assets/676c501a-1b85-4933-83b7-d1d4b33b5afb)
+
+The major `.log` file I found showing evidence of the nmap scan was the conn.log file. It showed repetitive connection attempts across a huge amount of ports, which is large evidence of an nmap scan.
 
 **Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).**
 
