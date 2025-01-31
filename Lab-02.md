@@ -323,11 +323,11 @@ When looking in the extracted files directory, it contains an extension that men
 
 **Deliverable 4.3: Explanation of file origins.**
 
-![zeekdeliv4-3-1](https://github.com/user-attachments/assets/38d92187-8435-4492-af66-1f2010081a82)
-
 Knowing what I mentioned previously, it shows the file format has meaning (like it always does really) and looking deeper, it points to a `uid`.
 
 Diving into the other logs, the `files.log` file contains more information about the files themselves. Using the identifier from files in the `extract-files` directory, we can compare them with the identifiers of the files in `files.log`, which will also point to the address that it came from. 
+
+![zeekdeliv4-3-1](https://github.com/user-attachments/assets/64df5796-caf5-407e-9d8d-4043851bc189)
 
 ### Part 5: Traffic Analysis using Zeek + Friends
 
