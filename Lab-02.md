@@ -365,13 +365,19 @@ Looking into the security logs there were quite a few log sessions I saw. Some, 
 
 ![zeekdeliv5-2-3](https://github.com/user-attachments/assets/017d18ca-5d11-4856-be8e-ac4b2bc3d415)
 
+In the security logs I also found a large amount of user enumeration reports, consisting of users within the kingslanding domain.
+
 * Weird User Logon/Logoff
 
 ![zeekdeliv5-2-2](https://github.com/user-attachments/assets/3fb3db72-1a3b-46be-9f20-09f36e717a29)
 
+Using the same screenshot earlier, you can also see beyond the null sessions, theres a large amount of strange logoffs recorded on the system. The account that was recorded as logging off was simply "system". 
+
 * Other findings?
 
 ![zeekdeliv5-2-5](https://github.com/user-attachments/assets/518bcf67-c60f-493a-bea2-02e2ff5a8a72)
+
+Too much else didn't stand out to me, but I did notice these registry value changes. I'm unsure if these are CrackMapExec, but it felt strange nonetheless.
 
 3. Clear the logs:
 
@@ -393,20 +399,32 @@ The major `.log` file I found showing evidence of the nmap scan was the conn.log
 
 ![zeekdeliv5-4-1](https://github.com/user-attachments/assets/0e370fa1-211a-43bc-b6cc-50e1043168d5)
 
+Compared to the CrackMapExec logs, after the nmap scan there was a huge amount of network connections from the same IP within the network, .201. This is likely due to nmap scanning each port within the system to ping any open ports. 
+
 * Null Sessions
 
 ![zeekdeliv5-4-2](https://github.com/user-attachments/assets/31bc9c17-5a16-4e5a-870a-07440710bb6a)
+
+Looking in security logs, I noticed every logon session was a NULL session. This is a session that allows the lowest level of access, but is incredibly useful in recon.
 
 * User Enumeration
 
 ![zeekdeliv5-4-3](https://github.com/user-attachments/assets/6fb134ba-aff8-4425-a667-278544a715bb)
 
+For nmap there were more User Enumeration records, with the system performing read operations on stored credentials. 
+
 * Weird User Logon/Logoff
 
 ![zeekdeliv5-4-4](https://github.com/user-attachments/assets/d9d8caa6-4633-43f7-bedd-d385ff65809c)
+
+There we're also more interesting user logon/logoffs. As I mentioned before all logons were NULL sessions, and the logoffs seemed to correspond to said NULL sessions. 
 
 * Other findings?
 
 ![zeekdeliv5-4-5](https://github.com/user-attachments/assets/adec8736-1535-4169-acd9-632d7c03fd7f)
 
+More weird registry value updates, which I'm still unsure on the purpose of, but they appeared in both scans. 
+
 ### Part 6: Reflection
+
+This lab was super interesting. Very time consuming to wrap my head around, but it was really interesting seeing the capabilities and uses of Zeek. I'm hoping we dive a little more into the uses down the line with other labs. Overall, it wasn't very difficult to setup, but I think the hardest part was being able to make sense of the different log files and working out the connection between different values within the logs. 
