@@ -350,18 +350,25 @@ The following terminal inside the `dce_rpc.log` file shows one of those 445 conn
 **Deliverable 5.2: Windows Event Logs**
 
 * Network Connections
+
 ![zeekdeliv5-2-1](https://github.com/user-attachments/assets/188e6000-8702-49f7-9462-5644ecf75fee)
 
+Looking into the Windows Event logs I found evidence in the sysmon logs
+
 * Null Sessions
+
 ![zeekdeliv5-2-2](https://github.com/user-attachments/assets/3fb3db72-1a3b-46be-9f20-09f36e717a29)
 
 * User Enumeration
+
 ![zeekdeliv5-2-3](https://github.com/user-attachments/assets/017d18ca-5d11-4856-be8e-ac4b2bc3d415)
 
 * Weird User Logon/Logoff
+
 ![zeekdeliv5-2-2](https://github.com/user-attachments/assets/3fb3db72-1a3b-46be-9f20-09f36e717a29)
 
 * Other findings?
+
 ![zeekdeliv5-2-5](https://github.com/user-attachments/assets/518bcf67-c60f-493a-bea2-02e2ff5a8a72)
 
 3. Clear the logs:
@@ -373,6 +380,7 @@ Clear Zeek and Windows logs before proceeding. For Windows just repeat the proce
 `sudo nmap -Pn -p- -sC -sV -oA full_scan_goad 192.168.56.10-12,22-23`
 
 **Deliverable 5.3: Zeek logs related to Nmap traffic, with explanations and screenshots.**
+
 ![zeekdeliv5-3-1](https://github.com/user-attachments/assets/676c501a-1b85-4933-83b7-d1d4b33b5afb)
 
 The major `.log` file I found showing evidence of the nmap scan was the conn.log file. It showed repetitive connection attempts across a huge amount of ports, which is large evidence of an nmap scan.
@@ -380,18 +388,23 @@ The major `.log` file I found showing evidence of the nmap scan was the conn.log
 **Deliverable 5.4: Screenshots and explanations of Windows Event Logs (e.g., network connections, null sessions).**
 
 * Network Connections
+
 ![zeekdeliv5-4-1](https://github.com/user-attachments/assets/0e370fa1-211a-43bc-b6cc-50e1043168d5)
 
 * Null Sessions
+
 ![zeekdeliv5-4-2](https://github.com/user-attachments/assets/31bc9c17-5a16-4e5a-870a-07440710bb6a)
 
 * User Enumeration
+
 ![zeekdeliv5-4-3](https://github.com/user-attachments/assets/6fb134ba-aff8-4425-a667-278544a715bb)
 
 * Weird User Logon/Logoff
+
 ![zeekdeliv5-4-4](https://github.com/user-attachments/assets/d9d8caa6-4633-43f7-bedd-d385ff65809c)
 
 * Other findings?
+
 ![zeekdeliv5-4-5](https://github.com/user-attachments/assets/adec8736-1535-4169-acd9-632d7c03fd7f)
 
 ### Part 6: Reflection
