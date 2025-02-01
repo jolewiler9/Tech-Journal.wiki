@@ -353,11 +353,13 @@ The following terminal inside the `dce_rpc.log` file shows one of those 445 conn
 
 ![zeekdeliv5-2-1](https://github.com/user-attachments/assets/188e6000-8702-49f7-9462-5644ecf75fee)
 
-Looking into the Windows Event logs I found evidence in the sysmon logs
+Looking into the Windows Event logs I found evidence in the sysmon logs of network connections happening consistently from various IP's within the same network. 
 
 * Null Sessions
 
 ![zeekdeliv5-2-2](https://github.com/user-attachments/assets/3fb3db72-1a3b-46be-9f20-09f36e717a29)
+
+Looking into the security logs there were quite a few log sessions I saw. Some, but not all, we're null sessions such as the one shown above. 
 
 * User Enumeration
 
