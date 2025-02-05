@@ -68,17 +68,13 @@ This journal documents the steps and commands used to complete the AD setup port
    ```powershell
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
 
-   Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "vcenter.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.jared.local"
 
-   Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480- 
-   fw.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.jared.local"
 
-   Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu- 
-   wan.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.jared.local"
 
-   Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "dc1.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.jared.local"
 
 ## Step 6: Enabling Remote Desktop
 1. **Run the following commands:**
@@ -102,17 +98,15 @@ This journal documents the steps and commands used to complete the AD setup port
 3. Create the DHCP scope:
 
    ```powershell
-   Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 
-   255.255.255.0 -State Active -LeaseDuration 0.08:00:00
+   Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 
+   0.08:00:00
 
    Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2 -DnsServer 10.0.17.4
 
 ## Step 8: Creating a Domain Admin User
 1. **Create the user in Active Directory:**
    ```powershell
-   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared- adm@jared.local" 
-   -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" 
-   -AsPlainText -Force) -Enabled $true
+   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared- adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true
 
 2. **Add the user to the Domain Admins group:**
    ```powershell
