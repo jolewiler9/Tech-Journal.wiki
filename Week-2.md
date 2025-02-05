@@ -83,10 +83,11 @@ This journal documents the steps and commands used to complete the AD setup port
 
 ## Step 6: Enabling Remote Desktop
 
-   ```powershell
-   Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
-   "fDenyTSConnections" -Value 0
-   Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+   `Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name`
+
+   `"fDenyTSConnections" -Value 0`
+
+  ` Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
 
 ## Step 7: Installing and Configuring DHCP
 1. Install the DHCP role:
