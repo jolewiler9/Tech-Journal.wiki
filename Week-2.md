@@ -37,32 +37,26 @@ This journal documents the steps and commands used to complete the AD setup port
    ```powershell
    Rename-Computer -NewName "DC1" -Restart
 
-2. Configure the static IP address (10.0.17.4/24), gateway, and DNS:
+2. **Configure the static IP address (10.0.17.4/24), gateway, and DNS:**
    ```powershell
    New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 
    10.0.17.2
    Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("10.0.17.2", "10.0.17.4")```
 
-Step 4: Installing ADDS and Promoting the Server
-Install the ADDS role:
-
-powershell
-Copy
-Edit
+## Step 4: Installing ADDS and Promoting the Server
+1. Install the ADDS role:
+```powershell
 Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
-Promote the server and create the forest (yourname.local):
 
-powershell
-Copy
-Edit
+2. Promote the server and create the forest (yourname.local):
+```powershell
 Install-ADDSForest -DomainName "yourname.local" -DomainNetBIOSName "YOURNAME" -SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force) -InstallDNS
-Step 5: Configuring DNS
-Install the DNS role (if not installed during the ADDS setup):
 
-powershell
-Copy
-Edit
+## Step 5: Configuring DNS
+1. Install the DNS role (if not installed during the ADDS setup):
+```powershell
 Install-WindowsFeature DNS -IncludeManagementTools
+
 Create forward lookup records:
 
 powershell
@@ -82,13 +76,15 @@ Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDo
 Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.yourname.local"
 Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.yourname.local"
 Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.yourname.local"
-Step 6: Enabling Remote Desktop
+
+## Step 6: Enabling Remote Desktop
 powershell
 Copy
 Edit
 Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-Step 7: Installing and Configuring DHCP
+
+## Step 7: Installing and Configuring DHCP
 Install the DHCP role:
 
 powershell
@@ -108,7 +104,8 @@ Copy
 Edit
 Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 0.08:00:00
 Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2 -DnsServer 10.0.17.4
-Step 8: Creating a Domain Admin User
+
+## Step 8: Creating a Domain Admin User
 Create the user in Active Directory:
 
 powershell
@@ -121,7 +118,8 @@ powershell
 Copy
 Edit
 Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-adm"
-Step 9: PowerShell Commands Summary
+
+## Step 9: PowerShell Commands Summary
 Below is the complete list of PowerShell commands used throughout the setup:
 
 powershell
