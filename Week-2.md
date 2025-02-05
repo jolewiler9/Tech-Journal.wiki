@@ -67,20 +67,15 @@ This journal documents the steps and commands used to complete the AD setup port
 3. Create the reverse zone and PTR records:
    ```powershell
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
-
    Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.jared.local"
-
    Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.jared.local"
-
    Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.jared.local"
-
    Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.jared.local"
 
 ## Step 6: Enabling Remote Desktop
 1. **Run the following commands:**
    ```powershell
-   Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name
-   "fDenyTSConnections" -Value 0
+   Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
 
    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
