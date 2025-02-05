@@ -48,38 +48,37 @@ This journal documents the steps and commands used to complete the AD setup port
    ```powershell
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 
-2. Promote the server and create the forest (yourname.local):
+2. Promote the server and create the forest (jared.local):
    ```powershell
-   Install-ADDSForest -DomainName "yourname.local" -DomainNetBIOSName "YOURNAME" - 
-   SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force) - 
-   InstallDNS
+   Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" - 
+   SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force)
 
 ## Step 5: Configuring DNS
-1. Install the DNS role (if not installed during the ADDS setup):
+1. Install the DNS role:
    ```powershell
    Install-WindowsFeature DNS -IncludeManagementTools
 
 2. Create forward lookup records:
    ```powershell
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "vcenter" -IPv4Address "10.0.17.3"
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "480-fw" -IPv4Address "10.0.17.2"
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "vcenter" -IPv4Address "10.0.17.3"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "480-fw" -IPv4Address "10.0.17.2"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
 
 3. Create the reverse zone and PTR records:
    ```powershell
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
 
    Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "vcenter.yourname.local"
+   "vcenter.jared.local"
 
    Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480- 
-   fw.yourname.local"
+   fw.jared.local"
 
    Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu- 
-   wan.yourname.local"
+   wan.jared.local"
 
    Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "dc1.yourname.local"
+   "dc1.jared.local"
 
 ## Step 6: Enabling Remote Desktop
 1. **Run the following commands:**
@@ -98,7 +97,7 @@ This journal documents the steps and commands used to complete the AD setup port
 2. Authorize the DHCP server in the domain:
 
    ```powershell
-   Add-DhcpServerInDC -DnsName "dc1.yourname.local" -IpAddress 10.0.17.4
+   Add-DhcpServerInDC -DnsName "dc1.jared.local" -IpAddress 10.0.17.4
 
 3. Create the DHCP scope:
 
@@ -111,54 +110,54 @@ This journal documents the steps and commands used to complete the AD setup port
 ## Step 8: Creating a Domain Admin User
 1. **Create the user in Active Directory:**
    ```powershell
-   New-ADUser -Name "YourName ADM" -SamAccountName "yourname-adm" -UserPrincipalName "yourname- 
-   adm@yourname.local" -Path "CN=Users,DC=yourname,DC=local" -AccountPassword (ConvertTo-SecureString 
-   "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true
+   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared- adm@jared.local" 
+   -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" 
+   -AsPlainText -Force) -Enabled $true
 
 2. **Add the user to the Domain Admins group:**
    ```powershell
-   Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-adm"
+   Add-ADGroupMember -Identity "Domain Admins" -Members "jared-adm"
 
 ## Step 9: PowerShell Commands Summary
 **Below is the complete list of PowerShell commands used throughout the setup:**
 
    ```powershell
-   Rename-Computer -NewName "DC1" -Restart
+   Rename-Computer -NewName "480-DC01" -Restart
    New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 
    10.0.17.2
    Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("10.0.17.2", "10.0.17.4")
 
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
-   Install-ADDSForest -DomainName "yourname.local" -DomainNetBIOSName "YOURNAME" - 
+   Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" - 
    SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force) - 
    InstallDNS
 
    Install-WindowsFeature DNS -IncludeManagementTools
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "vcenter" -IPv4Address "10.0.17.3"
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "480-fw" -IPv4Address "10.0.17.2"
-   Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "vcenter" -IPv4Address "10.0.17.3"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "480-fw" -IPv4Address "10.0.17.2"
+   Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
 
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
    Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "vcenter.yourname.local"
+   "vcenter.jared.local"
    Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480- 
-   fw.yourname.local"
+   fw.jared.local"
    Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu- 
-   wan.yourname.local"
+   wan.jared.local"
    Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "dc1.yourname.local"
+   "dc1.jared.local"
 
    Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
    "fDenyTSConnections" -Value 0
    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
    Install-WindowsFeature DHCP -IncludeManagementTools
-   Add-DhcpServerInDC -DnsName "dc1.yourname.local" -IpAddress 10.0.17.4
+   Add-DhcpServerInDC -DnsName "dc1.jared.local" -IpAddress 10.0.17.4
    Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 
    255.255.255.0 -State Active -LeaseDuration 0.08:00:00
    Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2 -DnsServer 10.0.17.4
 
-   New-ADUser -Name "YourName ADM" -SamAccountName "yourname-adm" -UserPrincipalName "yourname- 
-   adm@yourname.local" -Path "CN=Users,DC=yourname,DC=local" -AccountPassword (ConvertTo-SecureString 
+   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared- 
+   adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString 
    "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true
-   Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-adm"
+   Add-ADGroupMember -Identity "Domain Admins" -Members "jared-adm"
