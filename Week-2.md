@@ -111,9 +111,7 @@ This journal documents the steps and commands used to complete the AD setup port
    
    ```powershell
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
-   Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" - 
-   SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force) - 
-   InstallDNS
+   Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" -SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force)
 
    Install-WindowsFeature DNS -IncludeManagementTools
    Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "vcenter" -IPv4Address "10.0.17.3"
@@ -121,23 +119,17 @@ This journal documents the steps and commands used to complete the AD setup port
    Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
 
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
-   Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "vcenter.jared.local"
-   Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480- 
-   fw.jared.local"
-   Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu- 
-   wan.jared.local"
-   Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName 
-   "dc1.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.jared.local"
+   Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1.jared.local"
 
-   Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
-   "fDenyTSConnections" -Value 0
+   Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
    Install-WindowsFeature DHCP -IncludeManagementTools
    Add-DhcpServerInDC -DnsName "dc1.jared.local" -IpAddress 10.0.17.4
-   Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 
-   255.255.255.0 -State Active -LeaseDuration 0.08:00:00
+   Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 0.08:00:00
    Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2 -DnsServer 10.0.17.4
 
    New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared-adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true 
