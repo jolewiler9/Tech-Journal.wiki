@@ -122,7 +122,7 @@ This journal documents the steps and commands used to complete the AD setup port
    Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-adm"
 
 ## Step 9: PowerShell Commands Summary
-Below is the complete list of PowerShell commands used throughout the setup:
+**Below is the complete list of PowerShell commands used throughout the setup:**
 
    ```powershell
    Rename-Computer -NewName "DC1" -Restart
