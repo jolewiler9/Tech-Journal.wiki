@@ -37,8 +37,8 @@ This journal documents the steps and commands used to complete the AD setup port
    ```powershell
    Rename-Computer -NewName "DC1" -Restart
 Configure the static IP address (10.0.17.4/24), gateway, and DNS:
-```powershell
-New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 10.0.17.2
+   ```powershell
+   New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 10.0.17.2
 Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("10.0.17.2", "10.0.17.4")
 Step 4: Installing ADDS and Promoting the Server
 Install the ADDS role:
