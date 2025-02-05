@@ -60,14 +60,12 @@ This journal documents the steps and commands used to complete the AD setup port
    Install-WindowsFeature DNS -IncludeManagementTools
 
 2. Create forward lookup records:
-
    ```powershell
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "vcenter" -IPv4Address "10.0.17.3"
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "480-fw" -IPv4Address "10.0.17.2"
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
 
 3. Create the reverse zone and PTR records:
-
    ```powershell
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
 
@@ -92,15 +90,15 @@ This journal documents the steps and commands used to complete the AD setup port
 
 ## Step 7: Installing and Configuring DHCP
 1. Install the DHCP role:
-
    ```powershell
    Install-WindowsFeature DHCP -IncludeManagementTools
-   Authorize the DHCP server in the domain:
+   
+2. Authorize the DHCP server in the domain:
 
    ```powershell
    Add-DhcpServerInDC -DnsName "dc1.yourname.local" -IpAddress 10.0.17.4
 
-2. Create the DHCP scope:
+3. Create the DHCP scope:
 
    ```powershell
    Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 
@@ -110,14 +108,12 @@ This journal documents the steps and commands used to complete the AD setup port
 
 ## Step 8: Creating a Domain Admin User
 1. **Create the user in Active Directory:**
-
    ```powershell
    New-ADUser -Name "YourName ADM" -SamAccountName "yourname-adm" -UserPrincipalName "yourname- 
    adm@yourname.local" -Path "CN=Users,DC=yourname,DC=local" -AccountPassword (ConvertTo-SecureString 
    "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true
 
 2. **Add the user to the Domain Admins group:**
-
    ```powershell
    Add-ADGroupMember -Identity "Domain Admins" -Members "yourname-adm"
 
