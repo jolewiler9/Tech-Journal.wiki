@@ -82,6 +82,7 @@ This journal documents the steps and commands used to complete the AD setup port
    "dc1.yourname.local"
 
 ## Step 6: Enabling Remote Desktop
+
    ```powershell
    Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name 
    "fDenyTSConnections" -Value 0
