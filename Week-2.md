@@ -37,7 +37,7 @@ This journal documents the steps and commands used to complete the AD setup port
    ```powershell
    Rename-Computer -NewName "DC1" -Restart
 
-2. **Configure the static IP address (10.0.17.4/24), gateway, and DNS:**
+2. **Configure the static IP address (10.0.17.4/24), gateway, and DNS:** (Done through gui, but commands for reference)
    ```powershell
    New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 
    10.0.17.2
@@ -108,13 +108,8 @@ This journal documents the steps and commands used to complete the AD setup port
 
 ## Step 9: PowerShell Commands Summary
 **Below is the complete list of PowerShell commands used throughout the setup:**
-
+   
    ```powershell
-   Rename-Computer -NewName "480-DC01" -Restart
-   New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 
-   10.0.17.2
-   Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("10.0.17.2", "10.0.17.4")
-
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
    Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" - 
    SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force) - 
@@ -145,7 +140,5 @@ This journal documents the steps and commands used to complete the AD setup port
    255.255.255.0 -State Active -LeaseDuration 0.08:00:00
    Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -Router 10.0.17.2 -DnsServer 10.0.17.4
 
-   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared- 
-   adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString 
-   "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true
+   New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared-adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true 
    Add-ADGroupMember -Identity "Domain Admins" -Members "jared-adm"
