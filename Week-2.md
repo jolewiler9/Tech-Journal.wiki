@@ -90,6 +90,7 @@ This journal documents the steps and commands used to complete the AD setup port
 
 ## Step 7: Installing and Configuring DHCP
 1. Install the DHCP role:
+
    ```powershell
    Install-WindowsFeature DHCP -IncludeManagementTools
    
