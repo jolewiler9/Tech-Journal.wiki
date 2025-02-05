@@ -61,7 +61,7 @@ This journal documents the steps and commands used to complete the AD setup port
 
 2. Create forward lookup records:
 
-```powershell
+   ```powershell
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "vcenter" -IPv4Address "10.0.17.3"
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "480-fw" -IPv4Address "10.0.17.2"
    Add-DnsServerResourceRecordA -ZoneName "yourname.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
