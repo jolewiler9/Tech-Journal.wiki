@@ -44,27 +44,27 @@ This journal documents the steps and commands used to complete the AD setup port
    Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses ("10.0.17.2", "10.0.17.4")```
 
 ## Step 4: Installing ADDS and Promoting the Server
-1. Install the ADDS role:
+1. **Install the ADDS role:**
    ```powershell
    Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 
-2. Promote the server and create the forest (jared.local):
+2. **Promote the server and create the forest (jared.local):**
    ```powershell
    Install-ADDSForest -DomainName "jared.local" -DomainNetBIOSName "JARED" - 
    SafeModeAdministratorPassword (ConvertTo-SecureString -AsPlainText "YourSecurePassword123" -Force)
 
 ## Step 5: Configuring DNS
-1. Install the DNS role:
+1. **Install the DNS role:**
    ```powershell
    Install-WindowsFeature DNS -IncludeManagementTools
 
-2. Create forward lookup records:
+2. **Create forward lookup records:**
    ```powershell
    Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "vcenter" -IPv4Address "10.0.17.3"
    Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "480-fw" -IPv4Address "10.0.17.2"
    Add-DnsServerResourceRecordA -ZoneName "jared.local" -Name "xubuntu-wan" -IPv4Address "10.0.17.100"
 
-3. Create the reverse zone and PTR records:
+3. **Create the reverse zone and PTR records:**
    ```powershell
    Add-DnsServerPrimaryZone -NetworkId "10.0.17.0/24" -ZoneFile "10.0.17.in-addr.arpa.dns"
    Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.jared.local"
@@ -80,17 +80,17 @@ This journal documents the steps and commands used to complete the AD setup port
    Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
 ## Step 7: Installing and Configuring DHCP
-1. Install the DHCP role:
+1. **Install the DHCP role:**
 
    ```powershell
    Install-WindowsFeature DHCP -IncludeManagementTools
    
-2. Authorize the DHCP server in the domain:
+2. **Authorize the DHCP server in the domain:**
 
    ```powershell
    Add-DhcpServerInDC -DnsName "dc1.jared.local" -IpAddress 10.0.17.4
 
-3. Create the DHCP scope:
+3. **Create the DHCP scope:**
 
    ```powershell
    Add-DhcpServerv4Scope -Name "MainScope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active -LeaseDuration 0.08:00:00
