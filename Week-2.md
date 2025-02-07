@@ -3,8 +3,6 @@
 ## **Lab Overview**
 This journal documents the steps and commands used to complete the AD setup portion of the SYS480 Milestone 2 lab. The tasks include configuring a Windows Server 2019 domain controller with Active Directory Domain Services (ADDS), DNS, DHCP, static IP settings, and other key configurations using PowerShell commands.
 
----
-
 ## **Table of Contents**
 1. [Step 1: Setting Up the VM](#step-1-setting-up-the-vm)
 2. [Step 2: Initial Configuration of the Server](#step-2-initial-configuration-of-the-server)
@@ -24,13 +22,9 @@ This journal documents the steps and commands used to complete the AD setup port
 - Installed the server using the **Standard - Desktop Experience** option.
 - Entered audit mode using `CTRL+SHIFT+F3` and configured Windows updates and VMware tools.
 
----
-
 ## **Step 2: Initial Configuration of the Server**
 - Downloaded and executed the provided Sysprep script.
 - Captured a base snapshot named **Base** for future use.
-
----
 
 ## **Step 3: Configuring Static IP and Hostname**
 1. **Set the server hostname to `DC1`:**
