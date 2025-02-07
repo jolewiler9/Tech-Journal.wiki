@@ -133,5 +133,6 @@ This journal documents the steps and commands used to complete the AD setup port
 
    New-ADUser -Name "jared-adm" -SamAccountName "jared-adm" -UserPrincipalName "jared-adm@jared.local" -Path "CN=Users,DC=jared,DC=local" -AccountPassword (ConvertTo-SecureString "YourSecurePassword123!" -AsPlainText -Force) -Enabled $true 
    Add-ADGroupMember -Identity "Domain Admins" -Members "jared-adm"
+```
 
 # **SYS480 Milestone 3 - vCenter**
