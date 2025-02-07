@@ -148,28 +148,17 @@ This milestone focuses on deploying vCenter on the ESXi host, configuring the vC
 ## **Step 1: DNS and NTP Configuration**
 1. **Set MGMT1 to use the domain controller (DC1) as its DNS server:**
 
-```
-sudo nano /etc/netplan/*.yaml
-```
-
 - Add or edit the DNS entry to point to your domain controller (e.g., 10.0.17.4).
 
 2. **Ensure DNS resolution works for `vcenter.yourname.local` and `superX`:**
-nslookup vcenter.yourname.local nslookup superX
 
-yaml
-Copy
-Edit
+```
+nslookup vcenter
+```
 
 3. **Verify and synchronize time on the ESXi host:**
 - Navigate to **Host > Manage > Time & Date** in the ESXi web interface and set the NTP server to `pool.ntp.org`.
-- Start the NTP service:
-  ```
-  systemctl start ntpd
-  systemctl enable ntpd
-  ```
-
----
+- Start the NTP service 
 
 ## **Step 2: Mount the VCSA ISO on MGMT1**
 1. **Mount the VCSA ISO downloaded to your ESXi datastore:**
