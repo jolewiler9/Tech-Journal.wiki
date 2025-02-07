@@ -130,3 +130,131 @@ This journal documents the steps and commands used to complete the AD setup port
    ```
 
 # **SYS480 Milestone 3 - vCenter**
+
+## **Lab Overview**
+This milestone focuses on deploying vCenter on the ESXi host, configuring the vCenter web interface, and adding the ESXi system to vCenter within a new datacenter. The tasks include DNS setup, time synchronization, and successful installation of vCenter.
+
+---
+
+## **Table of Contents**
+1. [Step 1: DNS and NTP Configuration](#step-1-dns-and-ntp-configuration)
+2. [Step 2: Mount the VCSA ISO on MGMT1](#step-2-mount-the-vcsa-iso-on-mgmt1)
+3. [Step 3: Installing vCenter](#step-3-installing-vcenter)
+4. [Step 4: Creating a Datacenter and Adding the Host](#step-4-creating-a-datacenter-and-adding-the-host)
+5. [Step 5: PowerShell/Linux Commands Summary](#step-5-powershelllinux-commands-summary)
+
+---
+
+## **Step 1: DNS and NTP Configuration**
+1. **Set MGMT1 to use the domain controller (DC1) as its DNS server:**
+
+```
+sudo nano /etc/netplan/*.yaml
+```
+
+- Add or edit the DNS entry to point to your domain controller (e.g., 10.0.17.4).
+
+2. **Ensure DNS resolution works for `vcenter.yourname.local` and `superX`:**
+nslookup vcenter.yourname.local nslookup superX
+
+yaml
+Copy
+Edit
+
+3. **Verify and synchronize time on the ESXi host:**
+- Navigate to **Host > Manage > Time & Date** in the ESXi web interface and set the NTP server to `pool.ntp.org`.
+- Start the NTP service:
+  ```
+  systemctl start ntpd
+  systemctl enable ntpd
+  ```
+
+---
+
+## **Step 2: Mount the VCSA ISO on MGMT1**
+1. **Mount the VCSA ISO downloaded to your ESXi datastore:**
+sudo mount /path/to/iso /media/cdrom
+
+markdown
+Copy
+Edit
+
+2. **Navigate to the installer directory:**
+cd /media/user/VMWare-VCSA/vcsa-ui-installer/lin64
+
+yaml
+Copy
+Edit
+
+---
+
+## **Step 3: Installing vCenter**
+1. **Start the vCenter installer:**
+./installer
+
+markdown
+Copy
+Edit
+
+2. **Proceed through the 2-stage installation:**
+- Choose **Thin Disk provisioning**.
+- Select the newly created datastore.
+- Set and record the VCSA root and default SSO admin passwords.
+- Set up the vCenter default domain as `vsphere.local` or another name of your choice.
+
+3. **Verify that the installation completes without errors.**
+
+---
+
+## **Step 4: Creating a Datacenter and Adding the Host**
+1. **Access the vCenter web interface:**
+https://vcenter.yourname.local/
+
+pgsql
+Copy
+Edit
+
+2. **Log in with the default SSO admin account:**
+administrator@vsphere.local
+
+markdown
+Copy
+Edit
+
+3. **Create a new datacenter named `480-yourname`:**
+- Navigate to **Menu > Hosts and Clusters**.
+- Right-click on the vCenter instance and select **New Datacenter**.
+- Name it `480-yourname`.
+
+4. **Add the ESXi host (superX) to the datacenter:**
+- Right-click on the new datacenter and select **Add Host**.
+- Enter the IP address of the ESXi host and follow the prompts to complete the addition.
+
+---
+
+## **Step 5: PowerShell/Linux Commands Summary**
+Below is the complete list of commands used throughout the lab:
+
+Set DNS on MGMT1
+sudo nano /etc/netplan/*.yaml
+
+Verify DNS resolution
+nslookup vcenter.yourname.local nslookup superX
+
+Verify and configure NTP on ESXi
+systemctl start ntpd systemctl enable ntpd
+
+Mount the VCSA ISO
+sudo mount /path/to/iso /media/cdrom
+
+Navigate to the VCSA installer directory
+cd /media/user/VMWare-VCSA/vcsa-ui-installer/lin64
+
+Run the vCenter installer
+./installer
+
+yaml
+Copy
+Edit
+
+---
