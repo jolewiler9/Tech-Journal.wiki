@@ -193,6 +193,7 @@ administrator@vsphere.local
 - Right-click on the new datacenter and select **Add Host**.
 - Enter the IP address of the ESXi host and follow the prompts to complete the addition.
 
+---
 
 # **Milestone 3.5 - vCenter Cont. (Updates & SSO)**
 
