@@ -237,11 +237,10 @@ In this milestone, you will update your vCenter server, ensure its version align
 
 2. **Verify NTP synchronization:**  
    Ensure both vCenter and the AD environment synchronize to the same NTP server:
-w32tm /query /status
 
-pgsql
-Copy
-Edit
+```
+w32tm /query /status
+```
 
 3. **Reboot vCenter for the identity source to be applied.**
 
