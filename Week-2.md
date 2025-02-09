@@ -199,15 +199,11 @@ administrator@vsphere.local
 ## **Lab Overview**
 In this milestone, you will update your vCenter server, ensure its version aligns with or is newer than the ESXi version, configure SSO integration, and join vCenter to the Active Directory domain. This setup enhances identity management and streamlines vCenter access using your AD credentials.
 
----
-
 ## **Table of Contents**
 1. [Step 1: Updating vCenter](#step-1-updating-vcenter)
 2. [Step 2: Licensing vCenter and ESXi](#step-2-licensing-vcenter-and-esxi)
 3. [Step 3: SSO Integration](#step-3-sso-integration)
 4. [Deliverables](#deliverables)
-
----
 
 ## **Step 1: Updating vCenter**
 1. **Sign into the vCenter management interface using the root account:**
@@ -223,8 +219,6 @@ In this milestone, you will update your vCenter server, ensure its version align
 3. **Wait 10-20 minutes for the update to complete.**
    - If you see a “no healthy upstream” message while reconnecting to the vSphere client, wait a few minutes before retrying.
 
----
-
 ## **Step 2: Licensing vCenter and ESXi**
 1. **License vCenter and ESXi via the vSphere interface:**
    - Navigate to **Menu > Administration > Licensing > Licenses**.
@@ -234,77 +228,6 @@ In this milestone, you will update your vCenter server, ensure its version align
 
 2. **Assign the licenses:**
    - Under **Assets**, assign the respective licenses to vCenter and ESXi.
-
----
-
-## **Step 3: SSO Integration**
-1. **Join vCenter to the domain:**
-   - Navigate to **Administration > Single Sign On > Configuration**.
-   - Enter the domain name (e.g., `yourname.local`) and the domain admin credentials to join.
-
-2. **Verify NTP synchronization:**  
-   Ensure both vCenter and the AD environment synchronize to the same NTP server:
-w32tm /query /status
-
-pgsql
-Copy
-Edit
-
-3. **Reboot vCenter for the identity source to be applied.**
-
-4. **Add your AD domain as an identity provider:**
-- Select the appropriate domain from the dropdown menu in **SSO Configuration**.
-
-5. **Add your domain admin account to the vCenter Administrators group:**
-- Navigate to **Administration > Roles > Administrators** and add your AD domain’s **Domain Admins** group.
-
-6. **Logout and login using the domain admin account:**
-- Example: `yourname-adm@yourname.local`
-
----
-
-# **Milestone 3.5 - vCenter Cont. (Updates & SSO)**
-
-## **Lab Overview**
-In this milestone, you will update your vCenter server, ensure its version aligns with or is newer than the ESXi version, configure SSO integration, and join vCenter to the Active Directory domain. This setup enhances identity management and streamlines vCenter access using your AD credentials.
-
----
-
-## **Table of Contents**
-1. [Step 1: Updating vCenter](#step-1-updating-vcenter)
-2. [Step 2: Licensing vCenter and ESXi](#step-2-licensing-vcenter-and-esxi)
-3. [Step 3: SSO Integration](#step-3-sso-integration)
-4. [Deliverables](#deliverables)
-
----
-
-## **Step 1: Updating vCenter**
-1. **Sign into the vCenter management interface using the root account:**
-   - Navigate to the interface using port 5480:
-     ```
-     https://vcenter.yourname.local:5480
-     ```
-
-2. **Stage and update vCenter:**
-   - Go to the **Update** tab and check for available updates.
-   - Stage and apply the latest update (vSphere 8.x).
-
-3. **Wait 10-20 minutes for the update to complete.**
-   - If you see a “no healthy upstream” message while reconnecting to the vSphere client, wait a few minutes before retrying.
-
----
-
-## **Step 2: Licensing vCenter and ESXi**
-1. **License vCenter and ESXi via the vSphere interface:**
-   - Navigate to **Menu > Administration > Licensing > Licenses**.
-   - Add the following keys:
-     - **vSphere:** `6N0AJ-NE00P-K8DN9-0J820-90A2H`
-     - **vCenter:** `1N42J-ZCHDN-681NE-09CKP-A422H`
-
-2. **Assign the licenses:**
-   - Under **Assets**, assign the respective licenses to vCenter and ESXi.
-
----
 
 ## **Step 3: SSO Integration**
 1. **Join vCenter to the domain:**
