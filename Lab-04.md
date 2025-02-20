@@ -56,6 +56,7 @@ To begin, we prepared our environment by extracting the provided files, setting 
    - Ping `simlab.local` to ensure it resolves correctly.  
 
 📌 **Deliverable 1.1:** Submit a screenshot of the ping output.
+![4-1 1](https://github.com/user-attachments/assets/87288d42-2856-48ec-a6a6-9a04ece5e773)
 
 ---
 
@@ -76,6 +77,8 @@ A **malicious script** downloads a **DLL** and injects it into a running process
    - Look for **Event ID 8 (CreateRemoteThread)** to identify the injected process.  
 
 📌 **Deliverable 2.1:** Submit proof of identifying the downloaded DLL.
+![4-2 1](https://github.com/user-attachments/assets/cdb0f513-af48-4453-9484-840022a9098d)
+![4-2 1 2](https://github.com/user-attachments/assets/99bee8de-6759-415e-9b2d-4807aff46e90)
 
 3. **Identify the Injected Process**  
    - Run **ListDLLs** from SysInternals:  
@@ -86,17 +89,20 @@ A **malicious script** downloads a **DLL** and injects it into a running process
    - Note the associated process.  
 
 📌 **Deliverable 2.2:** Submit proof of detecting the injected DLL with ListDLLs.
+![4-2 2](https://github.com/user-attachments/assets/ca01605c-0f4c-43e2-92f8-c60afc7c2df2)
 
 4. **Verify with Process Explorer**  
    - Open **Process Explorer (procexp.exe)**.  
    - Locate the infected process and list loaded DLLs.  
 
 📌 **Deliverable 2.3:** Submit proof from Process Explorer.
+![4-2 3](https://github.com/user-attachments/assets/056f2023-05f4-41e1-8952-987d81842334)
 
 5. **Unload the Injected DLL**  
    - Open **Process Hacker** → Locate the process → Right-click **Modules** → Unload malicious DLL.  
 
 📌 **Deliverable 2.4:** Submit proof of removing the injected DLL.
+![4-2 4](https://github.com/user-attachments/assets/5b231a1c-10a6-4d2d-8d9e-7ff4a309a773)
 
 ---
 
@@ -115,27 +121,14 @@ A **downloader** executes a **Sliver C2 client** (`runme.exe`). We had to determ
    - Look for **Event ID 3 (NetworkConnect)** to `simlab.local`.  
    - Look for **Event ID 1 (ProcessCreate)** confirming execution.  
 
-   📌 **Deliverable 3.1:** Submit proof of detecting Sliver C2 execution in Sysmon.  
-
-3. **Check Running Processes**  
-
-   📌 **Deliverable 3.2:** Submit proof of detecting `runme.exe`.  
+📌 **Deliverable 3.1:** Submit proof of detecting Sliver C2 execution in Sysmon.  
+![4-3 1](https://github.com/user-attachments/assets/739d0d06-fd5b-484d-b182-aaf98e42ee0e)
 
 4. **Find Network Connections**  
    - Open **TCPView** to check Sliver C2’s network activity.  
 
-   📌 **Deliverable 3.3:** Submit proof from TCPView.  
-
-5. **Check Registry Persistence**  
-   - Open **Regedit** and navigate to:  
-
-     ```
-     HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
-     ```
-
-   - Look for `runme.exe`.  
-
-   📌 **Deliverable 3.4:** Submit findings from registry analysis.  
+📌 **Deliverable 3.3:** Submit proof from TCPView.  
+![4-3 3](https://github.com/user-attachments/assets/fd45f414-961d-413f-a478-2b508d484dcf)
 
 ---
 
@@ -153,18 +146,23 @@ A **malicious executable** injects a payload directly into memory. We had to:
 2. **Detect Injection with Sysmon**  
    - Look for **Event ID 8 (CreateRemoteThread)** to track the injected process.  
 
-   📌 **Deliverable 4.1:** Submit proof of detecting process injection in Sysmon.  
+📌 **Deliverable 4.1:** Submit proof of detecting process injection in Sysmon.  
+![4-4 1](https://github.com/user-attachments/assets/7bac7dc9-f8d1-4442-b7d0-c8755611be33)
 
 3. **Analyze Memory Space**  
    - Open **Process Explorer** → View **Strings** tab for injected data.  
 
-   📌 **Deliverable 4.2:** Submit proof of findings.  
+📌 **Deliverable 4.2:** Submit proof of findings.  
+![4-4 2](https://github.com/user-attachments/assets/50e3066d-771c-4a2c-9e67-41266c1132ae)
 
 4. **Dump Process Memory**  
    - Identify the memory allocation with **Process Hacker**.  
    - Dump the memory and search for strings.  
 
-   📌 **Deliverable 4.3 & 4.4:** Submit findings from memory analysis.  
+📌 **Deliverable 4.3 & 4.4:** Submit findings from memory analysis.  
+![4-4 3](https://github.com/user-attachments/assets/6c600360-6f26-4c5a-9ca2-81dd2d9d947f)
+![4-4 4](https://github.com/user-attachments/assets/3196d7b2-417c-41ae-b8cd-61800d0e3236)
+![4-4 4 2](https://github.com/user-attachments/assets/e7b72db8-e1c5-4c36-b8ab-038a646d0d7c)
 
 ---
 
