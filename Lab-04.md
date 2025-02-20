@@ -108,6 +108,7 @@ A **downloader** executes a **Sliver C2 client** (`runme.exe`). We had to determ
 - If persistence mechanisms were used.  
 
 ### Steps:  
+
 1. **Run the Attack Simulation**  
    - Execute `SliverC2Downloader.exe` as Administrator.  
 
@@ -115,8 +116,63 @@ A **downloader** executes a **Sliver C2 client** (`runme.exe`). We had to determ
    - Look for **Event ID 3 (NetworkConnect)** to `simlab.local`.  
    - Look for **Event ID 1 (ProcessCreate)** confirming execution.  
 
-📌 **Deliverable 3.1:** Submit proof of detecting Sliver C2 execution in Sysmon.
+   📌 **Deliverable 3.1:** Submit proof of detecting Sliver C2 execution in Sysmon.  
 
 3. **Check Running Processes**  
-   ```powershell
-   Get-Process | Where-Object { $_.Path -like "*runme.exe*" }
+
+   📌 **Deliverable 3.2:** Submit proof of detecting `runme.exe`.  
+
+4. **Find Network Connections**  
+   - Open **TCPView** to check Sliver C2’s network activity.  
+
+   📌 **Deliverable 3.3:** Submit proof from TCPView.  
+
+5. **Check Registry Persistence**  
+   - Open **Regedit** and navigate to:  
+
+     ```
+     HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+     ```
+
+   - Look for `runme.exe`.  
+
+   📌 **Deliverable 3.4:** Submit findings from registry analysis.  
+
+---
+
+## Task 4 - Remote PE Injection  
+
+A **malicious executable** injects a payload directly into memory. We had to:  
+- Identify the memory injection.  
+- Locate the allocated memory space.  
+
+### Steps:  
+
+1. **Run the Attack Simulation**  
+   - Execute `RemoteMsgBox32.exe` and observe the spawned message box.  
+
+2. **Detect Injection with Sysmon**  
+   - Look for **Event ID 8 (CreateRemoteThread)** to track the injected process.  
+
+   📌 **Deliverable 4.1:** Submit proof of detecting process injection in Sysmon.  
+
+3. **Analyze Memory Space**  
+   - Open **Process Explorer** → View **Strings** tab for injected data.  
+
+   📌 **Deliverable 4.2:** Submit proof of findings.  
+
+4. **Dump Process Memory**  
+   - Identify the memory allocation with **Process Hacker**.  
+   - Dump the memory and search for strings.  
+
+   📌 **Deliverable 4.3 & 4.4:** Submit findings from memory analysis.  
+
+---
+
+## Task 5 - Lessons Learned  
+
+Reflecting on this lab, we analyzed how **code injection techniques** operate and how to **detect them** using forensic tools like **Sysmon, Process Explorer, and Velociraptor**. Key takeaways include:  
+- Code injection is difficult to detect without **proper logging and monitoring**.  
+- **Sysmon Event IDs** are valuable for tracking suspicious behavior.  
+- Process analysis tools like **Process Explorer** and **Process Hacker** are essential for investigating in-memory attacks.  
+- **Threat actors use multiple injection methods** to evade detection and persist within systems. 
