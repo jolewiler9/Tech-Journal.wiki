@@ -12,7 +12,6 @@ By completing this lab, we gained hands-on experience in:
 - Analyzing **Windows Event Logs** and **Sysmon data** to detect attacks.  
 - Utilizing **SysInternals tools** for process analysis and injected code detection.  
 - Investigating **memory forensics** to identify malicious code execution in real time.  
-- Performing **advanced threat hunting with Velociraptor**.  
 
 ## Lab Environment  
 - **GOAD Windows VMs**  
