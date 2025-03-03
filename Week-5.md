@@ -53,3 +53,34 @@ Function New-LinkedClone {
         Write-Host "Error: $_" -ForegroundColor Red
     }
 }
+
+3. Updating 480driver.ps1 to Use Select-VM
+The script was modified to use the Select-VM function instead of requiring manual input for the source VM.
+
+```powershell
+# Import the module
+Import-Module '480-utils' -Force
+
+# Display Banner
+480Banner
+
+# Load configuration
+$conf = Get-480Config -config_path "/home/jared-adm/Documents/SYS-480/480.json"
+
+# Connect to vCenter
+480Connect -server $conf.vcenter_server
+
+# Select the Source VM using the Select-VM function
+$sourceVM = Select-VM
+if (-not $sourceVM) {
+    Write-Host "No valid VM selected. Exiting..." -ForegroundColor Red
+    exit
+}
+
+# Get user input for cloning
+$cloneName = Read-Host "Enter the name for the new linked clone"
+$esxiHost = Read-Host "Enter the target ESXi host"
+$datastore = Read-Host "Enter the datastore name"
+
+# Call function to create a linked clone
+New-LinkedClone -sourceVM $sourceVM.Name -cloneName $cloneName -esxiHost $esxiHost -datastore $datastore
