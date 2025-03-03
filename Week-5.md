@@ -13,11 +13,12 @@ This week’s lab focused on extending our existing PowerShell module (480-utils
 1. Setting Up the Script Structure
 The lab built on an existing script structure:
 
-`480driver.ps1`: The main script that the user runs.
-`480-utils.psm1`: The module where new functions are added.
-`480.json`: Stores vCenter configuration details.
+* `480driver.ps1`: The main script that the user runs.
+* `480-utils.psm1`: The module where new functions are added.
+* `480.json`: Stores vCenter configuration details.
 
 2. Implementing the New-LinkedClone Function
+
 A new function New-LinkedClone was added to 480-utils.psm1. It:
 
 * Prompts users for VM name, clone name, ESXi host, and datastore.
